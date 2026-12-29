@@ -9,3 +9,5 @@ Illustrative farm photos: Unsplash (free licence), visually verified 29 Dec 2026
 - photo-1586771107445-d3ca888129ff young crop rows (gallery)
 - photo-1500382017468-9049fed747ef field sunset (gallery/visit)
 - photo-1605000797499-95a51c5269ae field workers (gallery/about)
+
+Optimised to responsive WebP (900w/1600w) for hero and page images, 29 Dec 2026.

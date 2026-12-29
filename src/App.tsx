@@ -8,15 +8,16 @@ const EMAIL = 'grajuyadav114@gmail.com'
 const ADDRESS = '6975+PPR, Gunj Main Rd, Osman Gunj, Raichur, Karnataka 584102'
 const INSTA = 'https://www.instagram.com/ravi_tradersofficial'
 const IMG = {
-  hero: '/img/hero.jpg',
-  soil: '/img/soil.jpg',
-  shoots: '/img/shoots.jpg',
-  seedlings: '/img/seedlings.jpg',
-  paddy: '/img/paddy.jpg',
-  rows: '/img/rows.jpg',
-  sunset: '/img/sunset.jpg',
-  workers: '/img/workers.jpg',
+  hero: '/img/hero-field.webp',
+  soil: '/img/soil.webp',
+  shoots: '/img/shoots.webp',
+  seedlings: '/img/seedlings.webp',
+  paddy: '/img/paddy.webp',
+  rows: '/img/rows.webp',
+  sunset: '/img/sunset.webp',
+  workers: '/img/workers.webp',
 }
+const srcSet = (src: string) => `${src.replace('.webp', '-900.webp')} 900w, ${src} 1600w`
 const categories = [
   { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Premium Hybrid Seeds', tag: 'Cotton · Maize · Chilli & more', text: 'Premium hybrid seeds for cotton, maize, chilli and more. Tell us your crop and acreage — availability confirmed on WhatsApp.', ask:['Crop name','Acreage / quantity needed','When you plan to sow'] },
   { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'Top-quality range', text: 'Top-quality fertilizers for field crops. We confirm what is in stock and the current price before you travel to the shop.', ask:['Crop and its stage','Quantity you need','When you will visit'] },
@@ -199,7 +200,7 @@ function CategoryCards() {
     <article className="cat-card group bg-white rounded-[2rem] overflow-hidden border border-leaf/10 shadow-md shadow-leaf/5 h-full">
       <div className="h-1.5" style={{background:c.accent}} />
       <div className="relative h-56 sm:h-64 overflow-hidden mx-3 mt-3 arch">
-        <img src={c.img} alt={c.title} className="card-img h-full w-full object-cover" loading="lazy" />
+        <img src={c.img} srcSet={srcSet(c.img)} sizes="(max-width: 768px) 92vw, 420px" alt={c.title} className="card-img h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-t from-leaf/70 via-transparent to-transparent" />
         <span className="absolute top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-harvest text-ink text-xs font-bold px-3.5 py-1.5 rounded-full">{c.tag}</span><span className="absolute bottom-16 right-5 font-display text-4xl text-harvest drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]">0{i+1}</span>
         <h3 className="absolute bottom-4 left-5 font-display text-3xl text-white flex items-center gap-2.5"><c.icon className="text-harvest" size={28} /> {c.title}</h3>
@@ -242,18 +243,18 @@ function Marquee() {
 function Home() {
   return <>
     <section className="relative overflow-hidden bg-leaf text-cream">
-      <img src={IMG.hero} alt="Green crop rows in a farm field" className="settle absolute inset-0 h-full w-full object-cover opacity-45" />
-      <div className="absolute inset-0 bg-gradient-to-r from-leaf via-leaf/85 to-leaf/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-leaf/90 via-transparent to-transparent" />
-      <div className="relative max-w-7xl mx-auto px-4 pt-14 pb-20 sm:py-24 grid lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+      <img src={IMG.hero} srcSet={srcSet(IMG.hero)} sizes="100vw" fetchPriority="high" alt="Green crop rows in a farm field at golden hour" className="settle absolute inset-x-0 top-0 h-[880px] sm:h-[920px] lg:h-full w-full object-cover object-[62%_78%] opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-r from-leaf/92 via-leaf/48 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-leaf/75 via-transparent to-leaf/20" />
+      <div className="relative max-w-7xl mx-auto px-4 pt-12 pb-16 sm:py-24 grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-12 items-center">
         <div>
           <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · GARLADINNE · RAICHUR</p>
-          <h1 className="font-display text-[2.9rem] leading-[1.02] sm:text-8xl mt-6 tracking-tight">
+          <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,.45)] font-display text-[2.9rem] leading-[1.02] sm:text-8xl mt-6 tracking-tight">
             <span className="rise block">Better nutrition.</span>
             <span className="rise2 block"><span className="gold-text">Better</span> <span className="outline-word">yield.</span></span>
             <span className="rise3 block">Better tomorrow.</span>
           </h1>
-          <p className="rise3 mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
+          <p className="rise3 [text-shadow:0_1px_12px_rgba(0,0,0,.65)] mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
           <div className="rise4 mt-8 flex flex-wrap gap-3">
             <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
             <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call the shop <span className="arr"><ArrowRight size={15} /></span></a>
@@ -264,11 +265,12 @@ function Home() {
               <span key={t} className="inline-flex items-center gap-2 bg-white/10 ring-1 ring-cream/25 px-4 py-2 rounded-full"><Icon size={15} className="text-harvest" /> {t}</span>)}
           </div>
         </div>
-        <div className="rise3 relative hidden lg:block">
-          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="w-full max-w-md mx-auto arch shadow-2xl ring-4 ring-harvest/70 rotate-1" />
-          <div className="absolute -bottom-5 left-6 bg-cream text-leaf rounded-2xl px-5 py-4 shadow-xl -rotate-1">
+        <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
+          <img src={IMG.paddy} srcSet={srcSet(IMG.paddy)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt="Farmer working a green paddy field with a tractor" className="w-full h-[380px] sm:h-[480px] lg:h-[560px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
+          <div className="absolute -bottom-5 left-4 sm:left-6 bg-cream text-leaf rounded-2xl px-5 py-4 shadow-xl -rotate-1">
             <p className="text-xs font-bold tracking-widest text-gold">AT THE SHOP</p>
-            <p className="font-display text-xl mt-0.5">G Ravi Yadav · G Raju Yadav</p>
+            <p className="font-display text-lg sm:text-xl mt-0.5">G Ravi Yadav · G Raju Yadav</p>
           </div>
         </div>
       </div>
@@ -358,19 +360,26 @@ function Home() {
   </>
 }
 
-function PageHero({ title, sub, img }: { title: string; sub: string; img: string }) {
+function PageHero({ title, sub, img, alt }: { title: string; sub: string; img: string; alt: string }) {
   return <section className="relative overflow-hidden bg-leaf text-cream">
-    <img src={img} alt="" className="settle absolute inset-0 h-full w-full object-cover opacity-35" />
-    <div className="absolute inset-0 bg-gradient-to-r from-leaf via-leaf/80 to-transparent" />
-    <div className="relative max-w-7xl mx-auto px-4 py-16 sm:py-20">
-      <h1 className="rise font-display text-5xl sm:text-6xl">{title}</h1>
-      <p className="rise2 mt-4 text-cream/90 max-w-2xl text-lg leading-relaxed">{sub}</p>
+    <img src={img} srcSet={srcSet(img)} sizes="100vw" fetchPriority="high" alt="" aria-hidden="true" className="settle absolute inset-0 h-full w-full object-cover object-center opacity-65" />
+    <div className="absolute inset-0 bg-gradient-to-r from-leaf/95 via-leaf/65 to-leaf/10" />
+    <div className="absolute inset-0 bg-gradient-to-t from-leaf/80 via-transparent to-leaf/25" />
+    <div className="relative max-w-7xl mx-auto px-4 pt-12 pb-16 sm:py-20 grid lg:grid-cols-[1.1fr_.9fr] gap-9 lg:gap-12 items-center">
+      <div>
+        <h1 className="rise font-display text-5xl sm:text-6xl">{title}</h1>
+        <p className="rise2 mt-4 text-cream/95 max-w-2xl text-lg leading-relaxed">{sub}</p>
+      </div>
+      <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
+        <img src={img} srcSet={srcSet(img)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt={alt} className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+        <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
+      </div>
     </div></section>
 }
 
 function Products() {
   return <>
-    <PageHero title="Products & enquiries" img={IMG.shoots} sub="We keep the list honest: categories below, exact brands, pack sizes and today's price confirmed on WhatsApp or at the shop." />
+    <PageHero title="Products & enquiries" img={IMG.shoots} alt="Young green crop shoots growing in rich soil" sub="We keep the list honest: categories below, exact brands, pack sizes and today's price confirmed on WhatsApp or at the shop." />
     <section className="max-w-7xl mx-auto px-4 py-14">
       <R><div className="mb-10 rounded-[2rem] bg-leaf text-cream p-7 sm:p-10 relative overflow-hidden">
         <img src={IMG.rows} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
@@ -405,7 +414,7 @@ function Products() {
 
 function About() {
   return <>
-    <PageHero title="About the shop" img={IMG.workers} sub="Sri Doddaraya Traders trades as Ravi Traders — Farmers Adda at Garladinne, Raichur." />
+    <PageHero title="About the shop" img={IMG.workers} alt="Farm workers walking through a green field" sub="Sri Doddaraya Traders trades as Ravi Traders — Farmers Adda at Garladinne, Raichur." />
     <section className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10 items-start">
       <R><img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="rounded-[2rem] w-full shadow-2xl shadow-leaf/25 ring-1 ring-leaf/10" /></R>
       <R><h2 className="font-display text-4xl text-leaf">Better nutrition. Better yield. Better tomorrow.</h2>
@@ -445,14 +454,14 @@ function About() {
     </section>
     <section className="max-w-7xl mx-auto px-4 pb-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[[IMG.rows, 'Young crop rows'], [IMG.seedlings, 'Seedlings in hand'], [IMG.sunset, 'Field at sunset'], [IMG.paddy, 'Paddy field work']].map(([src, alt]) =>
-        <R key={alt}><img src={src} alt={alt} loading="lazy" className="rounded-3xl h-44 sm:h-56 w-full object-cover shadow-md hover:scale-[1.02] transition duration-500" /></R>)}
+        <R key={alt}><img src={src} srcSet={srcSet(src)} sizes="(max-width: 768px) 92vw, 420px" alt={alt} loading="lazy" className="rounded-3xl h-44 sm:h-56 w-full object-cover shadow-md hover:scale-[1.02] transition duration-500" /></R>)}
     </section>
   </>
 }
 
 function Contact() {
   return <>
-    <PageHero title="Contact" img={IMG.sunset} sub="Call, WhatsApp, or walk in — Monday to Saturday, 9 AM to 10 PM, Osman Gunj, Raichur." />
+    <PageHero title="Contact" img={IMG.sunset} alt="Golden sunset over a farm field" sub="Call, WhatsApp, or walk in — Monday to Saturday, 9 AM to 10 PM, Osman Gunj, Raichur." />
     <section className="max-w-7xl mx-auto px-4 py-14">
       <div className="grid lg:grid-cols-2 gap-8 items-start">
         <div className="space-y-4">
