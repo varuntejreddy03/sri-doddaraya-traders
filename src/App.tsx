@@ -17,10 +17,10 @@ const IMG = {
   workers: '/img/workers.jpg',
 }
 const categories = [
-  { icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'For field crops', text: 'Tell us your crop and acreage on WhatsApp. We confirm what is in stock and the current price before you travel to the shop.' },
-  { icon: Sprout, img: IMG.shoots, title: 'Crop Nutrition', tag: 'Every growth stage', text: 'Nutrition matched to the stage your crop is in — the promise on our board: better nutrition, better yield, better tomorrow.' },
-  { icon: ShieldCheck, img: IMG.seedlings, title: 'Plant Care', tag: 'Protection inputs', text: 'Crop protection and plant-care inputs. Send a photo of the problem on WhatsApp and ask what suits your crop.' },
-  { icon: Tractor, img: IMG.paddy, title: 'Farm Enquiries', tag: 'Ask before you buy', text: 'Not sure what your field needs? Call or message the shop — we guide you before you buy, not after.' },
+  { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'For field crops', text: 'Tell us your crop and acreage on WhatsApp. We confirm what is in stock and the current price before you travel to the shop.' },
+  { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Crop Nutrition', tag: 'Every growth stage', text: 'Nutrition matched to the stage your crop is in — the promise on our board: better nutrition, better yield, better tomorrow.' },
+  { accent:'#2e7d5b', icon: ShieldCheck, img: IMG.seedlings, title: 'Plant Care', tag: 'Protection inputs', text: 'Crop protection and plant-care inputs. Send a photo of the problem on WhatsApp and ask what suits your crop.' },
+  { accent:'#6b4a2b', icon: Tractor, img: IMG.paddy, title: 'Farm Enquiries', tag: 'Ask before you buy', text: 'Not sure what your field needs? Call or message the shop — we guide you before you buy, not after.' },
 ]
 const nav = [['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
@@ -48,9 +48,9 @@ function Header({ path }: { path: string }) {
           <span className="min-w-0"><span className="block font-display text-base sm:text-2xl text-leaf leading-tight truncate">Sri Doddaraya Traders</span>
           <span className="block text-[10px] sm:text-xs text-field font-bold tracking-[0.14em]">RAVI TRADERS · FARMERS ADDA · RAICHUR</span></span>
         </a>
-        <nav className="hidden md:flex items-center gap-1 font-semibold">
+        <nav className="hidden md:flex items-center gap-1 font-semibold bg-white/70 ring-1 ring-leaf/10 rounded-full p-1.5">
           {nav.map(([h, l]) => <a key={h} href={h} className={`px-4 py-2.5 rounded-full transition ${path === h ? 'bg-leaf text-cream' : 'hover:bg-leaf/10 text-leaf'}`}>{l}</a>)}
-          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="ml-2 bg-harvest text-ink px-5 py-3 rounded-full inline-flex items-center gap-2 font-bold hover:brightness-95 shadow-md shadow-harvest/40"><MessageCircle size={18} /> WhatsApp</a>
+          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold ml-2 !py-2.5 !px-5"><MessageCircle size={18} /> WhatsApp <span className="arr"><ArrowRight size={15} /></span></a>
         </nav>
         <button aria-label="Menu" onClick={() => setOpen(!open)} className="md:hidden p-3 rounded-full bg-leaf text-cream shrink-0">{open ? <X /> : <Menu />}</button>
       </div>
@@ -74,23 +74,24 @@ function EnquiryForm() {
       <select className={input} value={f.need} onChange={e => setF({ ...f, need: e.target.value })}>{categories.map(c => <option key={c.title}>{c.title}</option>)}</select>
       <input className={input} placeholder="Quantity / question" value={f.msg} onChange={e => setF({ ...f, msg: e.target.value })} />
     </div>
-    <button onClick={send} className="mt-5 w-full bg-field text-white font-bold py-4 rounded-full inline-flex justify-center items-center gap-2 hover:bg-leaf transition shadow-lg shadow-field/30"><Send size={18} /> Send enquiry on WhatsApp</button>
+    <button onClick={send} className="btn btn-leaf mt-5 w-full justify-center"><Send size={18} /> Send enquiry on WhatsApp <span className="arr"><ArrowRight size={15} /></span></button>
     <p className="text-xs text-ink/55 mt-3 text-center">Shop hours: Monday to Saturday, 9 AM – 10 PM</p>
   </div>
 }
 
 function CategoryCards() {
   return <div className="grid sm:grid-cols-2 gap-5 lg:gap-7">{categories.map((c, i) => <R key={c.title} className={i % 2 ? 'sm:translate-y-6' : ''}>
-    <article className="group bg-white rounded-[2rem] overflow-hidden border border-leaf/10 shadow-md shadow-leaf/5 hover:shadow-2xl hover:shadow-leaf/20 hover:-translate-y-1.5 transition duration-500 h-full">
-      <div className="relative h-52 sm:h-60 overflow-hidden">
+    <article className="cat-card group bg-white rounded-[2rem] overflow-hidden border border-leaf/10 shadow-md shadow-leaf/5 h-full">
+      <div className="h-1.5" style={{background:c.accent}} />
+      <div className="relative h-56 sm:h-64 overflow-hidden mx-3 mt-3 arch">
         <img src={c.img} alt={c.title} className="card-img h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-t from-leaf/70 via-transparent to-transparent" />
-        <span className="absolute top-4 left-4 bg-harvest text-ink text-xs font-bold px-3.5 py-1.5 rounded-full">{c.tag}</span>
+        <span className="absolute top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-harvest text-ink text-xs font-bold px-3.5 py-1.5 rounded-full">{c.tag}</span><span className="absolute bottom-16 right-5 font-display text-4xl text-harvest drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]">0{i+1}</span>
         <h3 className="absolute bottom-4 left-5 font-display text-3xl text-white flex items-center gap-2.5"><c.icon className="text-harvest" size={28} /> {c.title}</h3>
       </div>
-      <div className="p-6">
+      <div className="p-6 pt-5">
         <p className="text-ink/75 leading-relaxed">{c.text}</p>
-        <a href={WA(`Hello Ravi Traders, I want to enquire about ${c.title}. Please share availability and price.`)} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 font-bold text-field bg-field/10 px-5 py-3 rounded-full hover:bg-field hover:text-white transition">Ask price &amp; stock <ArrowRight size={16} /></a>
+        <a href={WA(`Hello Ravi Traders, I want to enquire about ${c.title}. Please share availability and price.`)} target="_blank" rel="noreferrer" className="btn btn-leaf mt-5 w-full justify-between">Ask price &amp; stock <span className="arr"><ArrowRight size={15} /></span></a>
       </div>
     </article></R>)}</div>
 }
@@ -124,15 +125,15 @@ function Home() {
       <div className="relative max-w-7xl mx-auto px-4 pt-14 pb-20 sm:py-24 grid lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
         <div>
           <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · GARLADINNE · RAICHUR</p>
-          <h1 className="font-display text-[2.6rem] leading-[1.08] sm:text-7xl mt-6">
+          <h1 className="font-display text-[2.9rem] leading-[1.02] sm:text-8xl mt-6 tracking-tight">
             <span className="rise block">Better nutrition.</span>
-            <span className="rise2 block gold-text">Better yield.</span>
+            <span className="rise2 block"><span className="gold-text">Better</span> <span className="outline-word">yield.</span></span>
             <span className="rise3 block">Better tomorrow.</span>
           </h1>
           <p className="rise3 mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Fertilizer, crop nutrition and plant care, with straight guidance before you buy.</p>
           <div className="rise4 mt-8 flex flex-wrap gap-3">
-            <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="bg-harvest text-ink font-bold px-7 py-4 rounded-full inline-flex items-center gap-2 shadow-xl shadow-harvest/30 hover:brightness-95"><MessageCircle /> WhatsApp {PHONE}</a>
-            <a href="/products" className="bg-white/10 ring-1 ring-cream/50 font-bold px-7 py-4 rounded-full inline-flex items-center gap-2 hover:bg-white/20 transition">See products <ArrowRight size={17} /></a>
+            <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle /> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+            <a href="/products" className="btn btn-outline">See products <span className="arr"><ArrowRight size={15} /></span></a>
           </div>
           <div className="rise4 mt-8 flex flex-wrap gap-2.5 text-sm">
             {[['Mon–Sat · 9 AM – 10 PM', Clock], ['Osman Gunj, Raichur', MapPin], ['Price & stock on WhatsApp', MessageCircle]].map(([t, Icon]: any) =>
@@ -140,7 +141,7 @@ function Home() {
           </div>
         </div>
         <div className="rise3 relative hidden lg:block">
-          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="w-full max-w-md mx-auto rounded-[2rem] shadow-2xl ring-4 ring-harvest/70 rotate-2" />
+          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="w-full max-w-md mx-auto arch shadow-2xl ring-4 ring-harvest/70 rotate-1" />
           <div className="absolute -bottom-5 left-6 bg-cream text-leaf rounded-2xl px-5 py-4 shadow-xl -rotate-1">
             <p className="text-xs font-bold tracking-widest text-gold">AT THE SHOP</p>
             <p className="font-display text-xl mt-0.5">G Ravi Yadav · G Raju Yadav</p>
@@ -164,7 +165,7 @@ function Home() {
             [MessageCircle, '2 · Shop confirms', 'We reply with availability and today\'s price, and what suits your crop and stage.'],
             [Tractor, '3 · Visit & collect', 'Come to Osman Gunj, Raichur, Mon–Sat 9 AM–10 PM, knowing your item is ready.']].map(([Icon, t, d]: any, i) =>
             <R key={t} className={i === 1 ? 'md:translate-y-4' : ''}><div className="bg-white/[0.07] ring-1 ring-cream/20 rounded-[2rem] p-7 h-full backdrop-blur-sm">
-              <span className="inline-flex p-3.5 rounded-2xl bg-harvest text-ink"><Icon size={26} /></span>
+              <span className="inline-flex p-4 rounded-full bg-harvest text-ink ring-4 ring-harvest/25"><Icon size={26} /></span>
               <h3 className="font-display text-2xl mt-5">{t}</h3><p className="mt-2.5 text-cream/80 leading-relaxed">{d}</p></div></R>)}
         </div>
       </div>
@@ -178,7 +179,7 @@ function Home() {
         <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">Run by people who know the field</h2>
         <p className="mt-5 text-ink/75 leading-relaxed text-lg">Founded by <strong>G Ravi Yadav</strong>, with <strong>G Raju Yadav</strong> at the shop, Ravi Traders serves farmers around Garladinne and Raichur from Gunj Main Road, Osman Gunj.</p>
         <p className="mt-3 text-ink/75 leading-relaxed">Bring your crop problem — or just send a photo on WhatsApp — and ask what actually suits your field and stage of growth.</p>
-        <a href="/about" className="mt-6 inline-flex items-center gap-2 font-bold text-field bg-field/10 px-6 py-3.5 rounded-full hover:bg-field hover:text-white transition">About the shop <ArrowRight size={16} /></a></R>
+        <a href="/about" className="btn btn-leaf mt-6">About the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
     </section>
     <section className="bg-white border-y border-leaf/10"><div className="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10">
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">QUESTIONS</p>
@@ -191,8 +192,8 @@ function Home() {
         <R><h2 className="font-display text-4xl sm:text-5xl">Your crop. One message away.</h2>
         <p className="mt-3 text-cream/85">{ADDRESS}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="bg-harvest text-ink font-bold px-7 py-4 rounded-full inline-flex items-center gap-2"><MessageCircle /> WhatsApp the shop</a>
-          <a href={`tel:+91${PHONE}`} className="bg-white/10 ring-1 ring-cream/50 font-bold px-7 py-4 rounded-full inline-flex items-center gap-2"><Phone size={18} /> Call {PHONE}</a>
+          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle /> WhatsApp the shop <span className="arr"><ArrowRight size={15} /></span></a>
+          <a href={`tel:+91${PHONE}`} className="btn btn-outline"><Phone size={18} /> Call {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
         </div></R>
       </div>
     </section>
@@ -241,7 +242,7 @@ function About() {
           <li className="flex gap-3"><Phone className="text-field shrink-0" /> <a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a></li>
           <li className="flex gap-3"><Instagram className="text-field shrink-0" /> <a href={INSTA} target="_blank" rel="noreferrer" className="font-bold">@ravi_tradersofficial</a></li>
         </ul>
-        <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="mt-8 inline-flex bg-field text-white font-bold px-7 py-4 rounded-full items-center gap-2 shadow-lg shadow-field/30 hover:bg-leaf transition"><MessageCircle /> Message the shop</a></R>
+        <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-leaf mt-8"><MessageCircle /> Message the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
     </section>
     <section className="max-w-7xl mx-auto px-4 pb-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[[IMG.rows, 'Young crop rows'], [IMG.seedlings, 'Seedlings in hand'], [IMG.sunset, 'Field at sunset'], [IMG.paddy, 'Paddy field work']].map(([src, alt]) =>
@@ -266,7 +267,7 @@ function Contact() {
             <div className="relative"><span className="text-xs font-bold tracking-widest text-harvest">SHOP</span>
               <p className="mt-2.5 leading-relaxed text-lg">{ADDRESS}</p>
               <p className="mt-2 inline-flex items-center gap-2"><Clock size={16} className="text-harvest" /> Monday to Saturday · 9 AM – 10 PM</p>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 font-bold bg-harvest text-ink px-6 py-3.5 rounded-full">Open in Google Maps <ArrowRight size={16} /></a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer" className="btn btn-gold mt-5">Open in Google Maps <span className="arr"><ArrowRight size={15} /></span></a>
             </div></div></R>
         </div>
         <R><EnquiryForm /></R>
@@ -290,7 +291,7 @@ export default function App() {
             <p className="text-harvest text-xs font-bold tracking-[0.16em]">RAVI TRADERS · FARMERS ADDA</p></div>
           </div>
           <p className="text-cream/80 mt-4 max-w-sm leading-relaxed">Better nutrition · Better yield · Better tomorrow. Fertilizer, crop nutrition and plant care at Osman Gunj, Raichur.</p>
-          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 bg-harvest text-ink font-bold px-6 py-3.5 rounded-full"><MessageCircle size={18} /> WhatsApp {PHONE}</a>
+          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold mt-5"><MessageCircle size={18} /> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
         </div>
         <div className="text-sm space-y-2.5"><p className="font-bold text-harvest tracking-wide">VISIT</p>
           <p className="text-cream/85 leading-relaxed">{ADDRESS}</p><p className="text-cream/85">Mon–Sat · 9 AM – 10 PM</p>
