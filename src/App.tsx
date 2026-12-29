@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Phone, MessageCircle, MapPin, Clock, Mail, Instagram, Menu, X, Sprout, Leaf, ShieldCheck, PackageCheck, ArrowRight, Send, ChevronDown, Camera, Tractor, Wheat, Copy, Check, Navigation, ArrowUp, ListChecks, Bug, Sun } from 'lucide-react'
 
 const PHONE = '9347620039'
-const INSTA_PHONE = '9901050393' // listed on Instagram
+const SECOND_PHONE = '8919500067'
 const WA = (msg: string) => `https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`
 const EMAIL = 'grajuyadav114@gmail.com'
 const ADDRESS = '6975+PPR, Gunj Main Rd, Osman Gunj, Raichur, Karnataka 584102'
@@ -16,6 +16,9 @@ const IMG = {
   rows: '/img/rows.webp',
   sunset: '/img/sunset.webp',
   workers: '/img/workers.webp',
+  cotton: '/img/cotton.webp',
+  cottonBoll: '/img/cotton-boll.webp',
+  farmers: '/img/farmers.webp',
 }
 const srcSet = (src: string) => `${src.replace('.webp', '-900.webp')} 900w, ${src} 1600w`
 const categories = [
@@ -80,7 +83,7 @@ function AtGlance() {
     [MapPin, 'Shop', 'Gunj Main Rd, Osman Gunj, Raichur 584102', MAPS],
     [Clock, 'Hours', 'Monday – Saturday · 9 AM – 10 PM', null],
     [Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`],
-    [Phone, 'Also on Instagram', INSTA_PHONE, `tel:+91${INSTA_PHONE}`],
+    [Phone, 'Second number', SECOND_PHONE, `tel:+91${SECOND_PHONE}`],
     [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA],
     [Mail, 'Email', EMAIL, `mailto:${EMAIL}`],
   ]
@@ -223,7 +226,7 @@ const faqs = [
   ['Do you have cotton seed KDCHH 202 BG II?', 'It has been seen at the shop (Bollgard II). Stock changes, so confirm availability and price on WhatsApp before visiting.'],
   ['What about brands and pack sizes?', 'Exact brands and pack sizes are confirmed by the shop on WhatsApp or in store — they are not listed here so nothing outdated is shown.'],
   ['Is the shop open on Sunday?', 'Listed hours are Monday to Saturday, 9 AM to 10 PM. Please call or message to confirm Sunday before travelling.'],
-  ['What is the second phone number?', `${INSTA_PHONE} is also listed on our Instagram page @ravi_tradersofficial. WhatsApp enquiries on this website go to ${PHONE}.`],
+  ['What is the second phone number?', `You can also reach the shop on ${SECOND_PHONE}. WhatsApp enquiries on this website go to ${PHONE}.`],
   ['How do I reach the shop?', `${ADDRESS}. Use the Google Maps button on the Contact page, or search the plus code 6975+PPR Raichur.`],
 ]
 function Faq() {
@@ -234,7 +237,7 @@ function Faq() {
 }
 
 function Marquee() {
-  const items = ['Premium Hybrid Seeds', 'Cotton · Maize · Chilli', 'Pesticides', 'Fertilizers', 'Farmers Adda', 'Garladinne · Raichur']
+  const items = ['Premium Hybrid Seeds', 'Cotton · Maize · Chilli', 'Pesticides', 'Fertilizers', 'Farmers Adda', 'Osman Gunj · Raichur']
   const row = [...items, ...items]
   return <div className="bg-harvest text-ink overflow-hidden py-3 border-y-4 border-leaf/90"><div className="marquee flex gap-10 whitespace-nowrap font-display text-lg w-max">
     {row.map((t, i) => <span key={i} className="inline-flex items-center gap-10">{t}<Wheat size={18} /></span>)}</div></div>
@@ -248,7 +251,7 @@ function Home() {
       <div className="absolute inset-0 bg-gradient-to-t from-leaf/75 via-transparent to-leaf/20" />
       <div className="relative max-w-6xl mx-auto px-4 pt-12 pb-16 sm:py-20 lg:py-14 grid lg:grid-cols-[1.1fr_.8fr] gap-10 lg:gap-10 items-center">
         <div>
-          <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · GARLADINNE · RAICHUR</p>
+          <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · OSMAN GUNJ · RAICHUR</p>
           <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,.45)] font-display text-[2.9rem] leading-[1.05] sm:text-7xl lg:text-[4rem] mt-5 tracking-tight">
             <span className="block"><span className="hero-word hw1">Better</span> <span className="hero-word hw2">nutrition.</span></span>
             <span className="block"><span className="hero-word hw3 gold-shine">Better</span> <span className="hero-word hw4 outline-word">yield.</span></span>
@@ -276,6 +279,23 @@ function Home() {
       </div>
     </section>
     <Marquee />
+
+    <section className="max-w-7xl mx-auto px-4 pt-14 sm:pt-16">
+      <R><div className="relative overflow-hidden rounded-[2rem] bg-leaf text-cream shadow-2xl shadow-leaf/25">
+        <img src={IMG.cotton} srcSet={srcSet(IMG.cotton)} sizes="100vw" alt="Cotton field with white cotton bolls ready for harvest" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-leaf/95 via-leaf/70 to-leaf/10" />
+        <div className="relative p-7 sm:p-12 max-w-2xl">
+          <p className="inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs px-4 py-2 rounded-full tracking-wide"><Sprout size={15} /> COTTON SPECIAL</p>
+          <h2 className="font-display text-4xl sm:text-5xl mt-4">Cotton seed KDCHH 202 BG II</h2>
+          <p className="mt-3 text-cream/90 text-lg leading-relaxed">Bollgard II cotton seed seen at the shop, with premium hybrid seeds for maize, chilli and more. Cotton growers — confirm stock and price on WhatsApp before you travel.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={WA('Hello Ravi Traders, I want cotton seed KDCHH 202 BG II Bollgard II. Please share availability and price.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask cotton seed stock <span className="arr"><ArrowRight size={15} /></span></a>
+            <a href="/products" className="btn btn-outline">All products <span className="arr"><ArrowRight size={15} /></span></a>
+          </div>
+        </div>
+        <img src={IMG.cottonBoll} alt="Close-up of a white cotton boll" className="absolute bottom-5 right-5 hidden md:block w-44 h-32 object-cover rounded-3xl ring-4 ring-cream shadow-xl rotate-2" loading="lazy" />
+      </div></R>
+    </section>
     <section className="max-w-7xl mx-auto px-4 py-16 sm:py-20">
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">WHAT WE SELL</p>
       <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">What farmers come here for</h2>
@@ -315,7 +335,7 @@ function Home() {
       </div></R>
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">THE SHOP</p>
         <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">Run by people who know the field</h2>
-        <p className="mt-5 text-ink/75 leading-relaxed text-lg">Founded by <strong>G Ravi Yadav</strong>, with <strong>G Raju Yadav</strong> at the shop, Ravi Traders serves farmers around Garladinne and Raichur from Gunj Main Road, Osman Gunj.</p>
+        <p className="mt-5 text-ink/75 leading-relaxed text-lg">Founded by <strong>G Ravi Yadav</strong>, with <strong>G Raju Yadav</strong> at the shop, Ravi Traders serves farmers around Raichur from Gunj Main Road, Osman Gunj.</p>
         <p className="mt-3 text-ink/75 leading-relaxed">Bring your crop problem — or just send a photo on WhatsApp — and ask what actually suits your field and stage of growth.</p>
         <a href="/about" className="btn btn-leaf mt-6">About the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
     </section>
@@ -336,6 +356,36 @@ function Home() {
         <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Before you visit</h2><Faq /></R>
       <R><EnquiryForm /></R>
     </div></section>
+
+    <section className="max-w-7xl mx-auto px-4 pb-16 sm:pb-20">
+      <R><p className="text-xs font-bold tracking-[0.2em] text-gold">FARMERS &amp; FIELDS</p>
+      <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">For the farmers who feed us</h2>
+      <p className="mt-3 text-ink/70 max-w-2xl text-lg">Cotton, maize, chilli and more — bring your crop question to the shop, or send a field photo on WhatsApp.</p></R>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-9">
+        {[[IMG.farmers, 'Farmers shaking hands in a golden field', 'Farmers first'], [IMG.cotton, 'Cotton field with white bolls', 'Cotton'], [IMG.workers, 'Farm workers in a green field', 'In the field'], [IMG.seedlings, 'Seedlings growing in soil', 'New season']].map(([src, alt, cap]) =>
+          <R key={cap}><figure className="relative overflow-hidden rounded-3xl shadow-md group">
+            <img src={src} srcSet={srcSet(src)} sizes="(max-width: 768px) 46vw, 320px" alt={alt} loading="lazy" className="h-44 sm:h-64 w-full object-cover group-hover:scale-105 transition duration-500" />
+            <figcaption className="absolute bottom-3 left-3 bg-leaf/85 text-cream text-xs font-bold px-3 py-1.5 rounded-full">{cap}</figcaption>
+          </figure></R>)}
+      </div>
+      <R><div className="mt-10 grid lg:grid-cols-2 gap-0 overflow-hidden rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10">
+        <div className="relative min-h-64">
+          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda shop board" className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
+          <span className="absolute bottom-3 left-3 bg-leaf/85 text-cream text-xs font-bold px-3 py-1.5 rounded-full">Our shop board</span>
+        </div>
+        <div className="p-7 sm:p-10">
+          <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-gold"><MapPin size={16} /> SHOP LOCATION</p>
+          <h2 className="font-display text-3xl sm:text-4xl text-leaf mt-2">Find us in Raichur</h2>
+          <p className="mt-3 text-ink/80 text-lg leading-relaxed">{ADDRESS}</p>
+          <p className="mt-2 inline-flex items-center gap-2 text-ink/75"><Clock size={16} className="text-field" /> Monday to Saturday · 9 AM – 10 PM</p>
+          <p className="mt-2 text-ink/75">Search in Google: <strong>Ravi Traders Raichur</strong> or <strong>Sri Doddaraya Traders Raichur</strong></p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={MAPS} target="_blank" rel="noreferrer" className="btn btn-leaf"><span className="ic"><Navigation size={18} /></span> Get directions <span className="arr"><ArrowRight size={15} /></span></a>
+            <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+          </div>
+        </div>
+      </div></R>
+    </section>
     <section className="max-w-7xl mx-auto px-4 py-14 sm:py-16">
       <R><div className="rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-7 items-center">
         <div><p className="text-xs font-bold tracking-[0.2em] text-gold">ON INSTAGRAM</p>
@@ -382,9 +432,9 @@ function Products() {
     <PageHero title="Products & enquiries" img={IMG.shoots} alt="Young green crop shoots growing in rich soil" sub="We keep the list honest: categories below, exact brands, pack sizes and today's price confirmed on WhatsApp or at the shop." />
     <section className="max-w-7xl mx-auto px-4 py-14">
       <R><div className="mb-10 rounded-[2rem] bg-leaf text-cream p-7 sm:p-10 relative overflow-hidden">
-        <img src={IMG.rows} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
+        <img src={IMG.cotton} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
         <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-center">
-          <div><p className="text-xs font-bold tracking-[0.2em] text-harvest">SEEN AT THE SHOP</p>
+          <div><p className="text-xs font-bold tracking-[0.2em] text-harvest">COTTON SPECIAL · SEEN AT THE SHOP</p>
           <h2 className="font-display text-3xl sm:text-4xl mt-2">Cotton seed KDCHH 202 BG II · Bollgard II</h2>
           <p className="mt-3 text-cream/85 leading-relaxed">Premium hybrid seeds for cotton, maize, chilli and more, with top-quality pesticides and fertilizers. Availability and price confirmed on WhatsApp — no prices listed here.</p></div>
           <a href={WA('Hello Ravi Traders, I want to enquire about cotton seed KDCHH 202 BG II Bollgard II. Please share availability and price.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask availability <span className="arr"><ArrowRight size={15} /></span></a>
@@ -414,16 +464,16 @@ function Products() {
 
 function About() {
   return <>
-    <PageHero title="About the shop" img={IMG.workers} alt="Farm workers walking through a green field" sub="Sri Doddaraya Traders trades as Ravi Traders — Farmers Adda at Garladinne, Raichur." />
+    <PageHero title="About the shop" img={IMG.workers} alt="Farm workers walking through a green field" sub="Sri Doddaraya Traders trades as Ravi Traders — Farmers Adda, Osman Gunj, Raichur." />
     <section className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10 items-start">
-      <R><img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="rounded-[2rem] w-full shadow-2xl shadow-leaf/25 ring-1 ring-leaf/10" /></R>
+      <R><figure className="relative"><img src="/logo.jpg" alt="Ravi Traders Farmers Adda shop board" className="rounded-[2rem] w-full shadow-2xl shadow-leaf/25 ring-1 ring-leaf/10" /><figcaption className="absolute bottom-4 left-4 bg-leaf/85 text-cream text-xs font-bold px-3 py-1.5 rounded-full">Our shop board · Osman Gunj, Raichur</figcaption></figure></R>
       <R><h2 className="font-display text-4xl text-leaf">Better nutrition. Better yield. Better tomorrow.</h2>
         <p className="mt-5 text-ink/75 leading-relaxed text-lg">That is the promise written on our board, and it is how the shop works: premium hybrid seeds (cotton, maize, chilli and more), top-quality pesticides and fertilizers — your trusted partner for high-yielding crops, confirmed honestly on price and stock.</p>
         <p className="mt-3 text-ink/75 leading-relaxed">Founder: <strong>G Ravi Yadav</strong>. At the shop: <strong>G Raju Yadav</strong>.</p>
         <ul className="mt-7 space-y-3.5 text-ink/85">
           <li className="flex gap-3"><MapPin className="text-field shrink-0" /> {ADDRESS}</li>
           <li className="flex gap-3"><Clock className="text-field shrink-0" /> Monday to Saturday · 9 AM – 10 PM</li>
-          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <span><a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a> · <a href={`tel:+91${INSTA_PHONE}`} className="font-bold">{INSTA_PHONE}</a> <span className="text-ink/60">(listed on Instagram)</span></span></li>
+          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <span><a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a> · <a href={`tel:+91${SECOND_PHONE}`} className="font-bold">{SECOND_PHONE}</a></span></li>
           <li className="flex gap-3"><Instagram className="text-field shrink-0" /> <a href={INSTA} target="_blank" rel="noreferrer" className="font-bold">@ravi_tradersofficial</a></li>
         </ul>
         <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-leaf mt-8"><MessageCircle /> Message the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
@@ -432,10 +482,10 @@ function About() {
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">THE PEOPLE</p>
       <h2 className="font-display text-4xl text-leaf mt-2">Who you will meet</h2></R>
       <div className="grid sm:grid-cols-2 gap-5 mt-9">
-        {[['G Ravi Yadav', 'Founder', 'The name behind Ravi Traders — Farmers Adda at Garladinne, Raichur.'],
-          ['G Raju Yadav', 'At the shop', 'Your contact at the Osman Gunj shop for seeds, pesticides, fertilizers and crop enquiries.']].map(([n, r, d]) =>
+        {[['G Ravi Yadav', 'Founder', 'Ravi', 'The name behind Ravi Traders — Farmers Adda, Osman Gunj, Raichur.'],
+          ['G Raju Yadav', 'At the shop', 'Raju', 'Your contact at the Osman Gunj shop for seeds, pesticides, fertilizers and crop enquiries.']].map(([n, r, ini, d]) =>
           <R key={n}><article className="bg-white rounded-[2rem] p-7 border border-leaf/10 shadow-md shadow-leaf/5 h-full">
-            <span className="inline-flex p-4 rounded-full bg-harvest/25 text-leaf ring-4 ring-harvest/20"><Leaf size={26} /></span>
+            <span aria-hidden="true" className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-leaf text-harvest font-display text-xl ring-4 ring-harvest/40">{ini}</span>
             <h3 className="font-display text-3xl text-leaf mt-5">{n}</h3>
             <p className="text-xs font-bold tracking-[0.18em] text-gold mt-1">{r.toUpperCase()}</p>
             <p className="mt-3 text-ink/75 leading-relaxed">{d}</p>
@@ -453,7 +503,7 @@ function About() {
       <AtGlance />
     </section>
     <section className="max-w-7xl mx-auto px-4 pb-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {[[IMG.rows, 'Young crop rows'], [IMG.seedlings, 'Seedlings in hand'], [IMG.sunset, 'Field at sunset'], [IMG.paddy, 'Paddy field work']].map(([src, alt]) =>
+      {[[IMG.cotton, 'Cotton field'], [IMG.farmers, 'Farmers in a golden field'], [IMG.seedlings, 'Seedlings in hand'], [IMG.paddy, 'Paddy field work']].map(([src, alt]) =>
         <R key={alt}><img src={src} srcSet={srcSet(src)} sizes="(max-width: 768px) 92vw, 420px" alt={alt} loading="lazy" className="rounded-3xl h-44 sm:h-56 w-full object-cover shadow-md hover:scale-[1.02] transition duration-500" /></R>)}
     </section>
   </>
@@ -465,7 +515,7 @@ function Contact() {
     <section className="max-w-7xl mx-auto px-4 py-14">
       <div className="grid lg:grid-cols-2 gap-8 items-start">
         <div className="space-y-4">
-          {[[Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Phone, 'Also listed on Instagram', INSTA_PHONE, `tel:+91${INSTA_PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
+          {[[Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Phone, 'Second number', SECOND_PHONE, `tel:+91${SECOND_PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
             <R key={l}><a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex items-center gap-5 bg-white rounded-3xl p-6 border border-leaf/10 hover:shadow-xl hover:-translate-y-0.5 transition">
               <span className="p-3.5 rounded-2xl bg-field/10 text-field shrink-0"><Icon size={24} /></span>
               <span className="min-w-0"><span className="text-xs font-bold tracking-widest text-gold">{l.toUpperCase()}</span>
@@ -538,7 +588,7 @@ export default function App() {
           <p>{nav.map(([h, l]) => <a key={h} href={h} className="block py-1 hover:text-harvest">{l}</a>)}</p></div>
         <div className="text-sm space-y-2.5"><p className="font-bold text-harvest tracking-wide">CONTACT</p>
           <p><a href={`tel:+91${PHONE}`} className="hover:text-harvest">{PHONE}</a></p>
-          <p><a href={`tel:+91${INSTA_PHONE}`} className="hover:text-harvest">{INSTA_PHONE}</a> <span className="text-cream/60">(Instagram)</span></p>
+          <p><a href={`tel:+91${SECOND_PHONE}`} className="hover:text-harvest">{SECOND_PHONE}</a></p>
           <p><a href={`mailto:${EMAIL}`} className="hover:text-harvest break-all">{EMAIL}</a></p>
           <p><a href={INSTA} target="_blank" rel="noreferrer" className="hover:text-harvest">Instagram · @ravi_tradersofficial</a></p></div>
       </div>
