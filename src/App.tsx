@@ -301,8 +301,14 @@ export default function App() {
           <p><a href={`mailto:${EMAIL}`} className="hover:text-harvest break-all">{EMAIL}</a></p>
           <p><a href={INSTA} target="_blank" rel="noreferrer" className="hover:text-harvest">Instagram · @ravi_tradersofficial</a></p></div>
       </div>
-      <div className="border-t border-cream/15 relative"><div className="max-w-7xl mx-auto px-4 py-4 text-xs text-cream/70 flex flex-wrap justify-between gap-2">
-        <span>© {new Date().getFullYear()} Sri Doddaraya Traders · Ravi Traders</span><span>Website by StaffArc</span></div></div>
+      <div className="border-t border-cream/15 relative"><div className="max-w-7xl mx-auto px-4 py-4 text-xs text-cream/70 flex flex-wrap items-center justify-between gap-2">
+        <span>© {new Date().getFullYear()} Sri Doddaraya Traders · Ravi Traders</span>
+        <span className="inline-flex flex-wrap items-center gap-2">Designed &amp; Developed by
+          <a href="https://www.webmark.co.in" target="_blank" rel="noreferrer" aria-label="WebMark" className="inline-flex items-center gap-1.5 font-semibold text-cream/90 hover:text-harvest">
+            <span className="inline-flex items-center rounded bg-white px-1.5 py-0.5"><img src="https://webmark.co.in/WEBMARK-01.png" alt="WebMark logo" className="h-4 w-auto" loading="lazy" /></span>
+            WebMark
+          </a>
+        </span></div></div>
     </footer>
     <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" aria-label="WhatsApp the shop" className="fixed bottom-5 right-5 z-50 bg-field text-white p-4 rounded-full shadow-2xl shadow-leaf/40 hover:bg-leaf transition"><MessageCircle size={26} /></a>
   </div>
