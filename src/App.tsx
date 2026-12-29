@@ -246,28 +246,28 @@ function Home() {
       <img src={IMG.hero} srcSet={srcSet(IMG.hero)} sizes="100vw" fetchPriority="high" alt="Green crop rows in a farm field at golden hour" className="settle absolute inset-x-0 top-0 h-[880px] sm:h-[920px] lg:h-full w-full object-cover object-[62%_78%] opacity-100" />
       <div className="absolute inset-0 bg-gradient-to-r from-leaf/92 via-leaf/48 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-leaf/75 via-transparent to-leaf/20" />
-      <div className="relative max-w-7xl mx-auto px-4 pt-12 pb-16 sm:py-24 grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-12 items-center">
+      <div className="relative max-w-6xl mx-auto px-4 pt-12 pb-16 sm:py-20 lg:py-14 grid lg:grid-cols-[1.1fr_.8fr] gap-10 lg:gap-10 items-center">
         <div>
           <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · GARLADINNE · RAICHUR</p>
-          <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,.45)] font-display text-[2.9rem] leading-[1.02] sm:text-8xl mt-6 tracking-tight">
+          <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,.45)] font-display text-[2.9rem] leading-[1.05] sm:text-7xl lg:text-[4rem] mt-5 tracking-tight">
             <span className="block"><span className="hero-word hw1">Better</span> <span className="hero-word hw2">nutrition.</span></span>
             <span className="block"><span className="hero-word hw3 gold-shine">Better</span> <span className="hero-word hw4 outline-word">yield.</span></span>
             <span className="block"><span className="hero-word hw5">Better</span> <span className="hero-word hw6">tomorrow.</span></span>
           </h1>
-          <p className="rise3 [text-shadow:0_1px_12px_rgba(0,0,0,.65)] mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
-          <div className="rise4 mt-8 flex flex-wrap gap-3">
+          <p className="rise3 [text-shadow:0_1px_12px_rgba(0,0,0,.65)] mt-5 text-base lg:text-[1.02rem] text-cream/90 max-w-lg leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
+          <div className="rise4 mt-7 flex flex-wrap gap-3">
             <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
             <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call the shop <span className="arr"><ArrowRight size={15} /></span></a>
             <a href="/products" className="btn btn-outline">See products <span className="arr"><ArrowRight size={15} /></span></a>
           </div>
-          <div className="rise4 mt-8 flex flex-wrap gap-2.5 text-sm">
+          <div className="rise4 mt-6 flex flex-wrap gap-2.5 text-sm">
             {[['Mon–Sat · 9 AM – 10 PM', Clock], ['Osman Gunj, Raichur', MapPin], ['Price & stock on WhatsApp', MessageCircle]].map(([t, Icon]: any) =>
               <span key={t} className="inline-flex items-center gap-2 bg-white/10 ring-1 ring-cream/25 px-4 py-2 rounded-full"><Icon size={15} className="text-harvest" /> {t}</span>)}
           </div>
         </div>
         <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
-          <img src={IMG.paddy} srcSet={srcSet(IMG.paddy)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt="Farmer working a green paddy field with a tractor" className="w-full h-[380px] sm:h-[480px] lg:h-[560px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
-          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
+          <img src={IMG.paddy} srcSet={srcSet(IMG.paddy)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt="Farmer working a green paddy field with a tractor" className="w-full h-[380px] sm:h-[460px] lg:h-[430px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+          <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-20 w-20 sm:h-20 sm:w-20 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
           <div className="absolute -bottom-5 left-4 sm:left-6 bg-cream text-leaf rounded-2xl px-5 py-4 shadow-xl -rotate-1">
             <p className="text-xs font-bold tracking-widest text-gold">AT THE SHOP</p>
             <p className="font-display text-lg sm:text-xl mt-0.5">G Ravi Yadav · G Raju Yadav</p>
@@ -365,13 +365,13 @@ function PageHero({ title, sub, img, alt }: { title: string; sub: string; img: s
     <img src={img} srcSet={srcSet(img)} sizes="100vw" fetchPriority="high" alt="" aria-hidden="true" className="settle absolute inset-0 h-full w-full object-cover object-center opacity-65" />
     <div className="absolute inset-0 bg-gradient-to-r from-leaf/95 via-leaf/65 to-leaf/10" />
     <div className="absolute inset-0 bg-gradient-to-t from-leaf/80 via-transparent to-leaf/25" />
-    <div className="relative max-w-7xl mx-auto px-4 pt-12 pb-16 sm:py-20 grid lg:grid-cols-[1.1fr_.9fr] gap-9 lg:gap-12 items-center">
+    <div className="relative max-w-6xl mx-auto px-4 pt-12 pb-16 sm:py-16 lg:py-12 grid lg:grid-cols-[1.1fr_.85fr] gap-9 lg:gap-10 items-center">
       <div>
-        <h1 className="font-display text-5xl sm:text-6xl">{title.split(' ').map((w, i) => <span key={i} className="hero-word" style={{ animationDelay: `${0.15 + i * 0.14}s` }}>{w}{i < title.split(' ').length - 1 ? '\u00a0' : ''}</span>)}</h1>
-        <p className="rise2 mt-4 text-cream/95 max-w-2xl text-lg leading-relaxed">{sub}</p>
+        <h1 className="font-display text-5xl sm:text-5xl lg:text-[3.2rem] leading-[1.05]">{title.split(' ').map((w, i) => <span key={i} className="hero-word" style={{ animationDelay: `${0.15 + i * 0.14}s` }}>{w}{i < title.split(' ').length - 1 ? '\u00a0' : ''}</span>)}</h1>
+        <p className="rise2 mt-4 text-cream/95 max-w-xl text-base lg:text-lg leading-relaxed">{sub}</p>
       </div>
       <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
-        <img src={img} srcSet={srcSet(img)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt={alt} className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+        <img src={img} srcSet={srcSet(img)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt={alt} className="w-full h-[300px] sm:h-[360px] lg:h-[330px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
         <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
       </div>
     </div></section>
