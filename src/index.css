@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme{--color-leaf:#14532d;--color-field:#1b7a43;--color-harvest:#f5c518;--color-cream:#fff8e7;--color-ink:#14261a;--font-display:"Fraunces",serif;--font-sans:"Manrope Variable",sans-serif}
+html{scroll-behavior:smooth}body{background:#fff8e7;color:#14261a;font-family:"Manrope Variable",sans-serif}
+.font-display{font-family:"Fraunces",serif}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s ease both}.rise2{animation:rise .7s .12s ease both}.rise3{animation:rise .7s .24s ease both}
+@media(prefers-reduced-motion:reduce){.rise,.rise2,.rise3{animation:none}}
