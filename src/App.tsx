@@ -266,7 +266,7 @@ function Home() {
           </div>
         </div>
         <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
-          <img src={IMG.paddy} srcSet={srcSet(IMG.paddy)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt="Farmer working a green paddy field with a tractor" className="w-full h-[380px] sm:h-[460px] lg:h-[430px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+          <img src={IMG.paddy} srcSet={srcSet(IMG.paddy)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt="Farmer working a green paddy field with a tractor" className="w-full h-[380px] sm:h-[460px] lg:h-[380px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
           <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-20 w-20 sm:h-20 sm:w-20 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
           <div className="absolute -bottom-5 left-4 sm:left-6 bg-cream text-leaf rounded-2xl px-5 py-4 shadow-xl -rotate-1">
             <p className="text-xs font-bold tracking-widest text-gold">AT THE SHOP</p>
@@ -371,7 +371,7 @@ function PageHero({ title, sub, img, alt }: { title: string; sub: string; img: s
         <p className="rise2 mt-4 text-cream/95 max-w-xl text-base lg:text-lg leading-relaxed">{sub}</p>
       </div>
       <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
-        <img src={img} srcSet={srcSet(img)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt={alt} className="w-full h-[300px] sm:h-[360px] lg:h-[330px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
+        <img src={img} srcSet={srcSet(img)} sizes="(max-width: 1024px) 92vw, 520px" fetchPriority="high" alt={alt} className="w-full h-[300px] sm:h-[360px] lg:h-[290px] object-cover object-center arch shadow-2xl ring-4 ring-harvest/80 rotate-1" />
         <img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="absolute top-5 left-5 h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover object-top ring-4 ring-cream shadow-xl -rotate-2" />
       </div>
     </div></section>

@@ -113,3 +113,17 @@ html{scroll-behavior:smooth;overflow-x:hidden}body{background:#fff8e7;color:#122
 @keyframes gold-shine{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){.hero-word,.gold-shine{animation:none;opacity:1;transform:none}.btn,.btn::after,.classic-link{transition:none}}
 @media(min-width:768px){.classic-burger{display:none}}
+
+/* Desktop global scale-down 2026-12-29: all sections felt zoomed at 1440.
+   Tailwind spacing/type/container are rem-based, so 87.5% root scales
+   headings, body, padding, gaps, cards and max-w containers together.
+   Mobile/tablet (<1024px) untouched. */
+@media(min-width:1024px){
+  html{font-size:87.5%}
+  .btn{min-height:50px}
+  .crop-chip{min-height:44px}
+  .copy-btn{min-height:40px}
+  .check-row{padding:.7rem .9rem}
+  .classic-links .btn{min-height:44px}
+  .marquee{font-size:1rem}
+}
