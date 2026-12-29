@@ -5,3 +5,7 @@ Buttons: pill, 52px, split-arrow chip, fill-sweep hover, arrow moves. Primary ha
 Cards: editorial numbered 01-04, arch (leaf) image mask, colour-coded top rule per family, image zoom, lift.
 Hero: full-bleed field, oversized stacked display, outlined word, arch image panel, bottom fact bar.
 Motion: rise stagger, settle, reveal, marquee; reduced-motion static. No invented stats/prices/brands.
+
+
+## v3 (2026-12-29)
+Brief loading animation (logo pop, sprout, gold progress bar, ~1s, reduced-motion skip), scroll progress, back-to-top, crop enquiry chips, crop-stage guide, interactive before-you-visit checklist with WhatsApp send, shop-at-a-glance grid, copy/directions buttons, expanded FAQ, enquiry form labels + acreage/visit fields + live message preview. Real info only; no invented prices/stats/brands.

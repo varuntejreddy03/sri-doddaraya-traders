@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Phone, MessageCircle, MapPin, Clock, Mail, Instagram, Menu, X, Sprout, Leaf, ShieldCheck, PackageCheck, ArrowRight, Send, ChevronDown, Camera, Tractor, Wheat } from 'lucide-react'
+import { Phone, MessageCircle, MapPin, Clock, Mail, Instagram, Menu, X, Sprout, Leaf, ShieldCheck, PackageCheck, ArrowRight, Send, ChevronDown, Camera, Tractor, Wheat, Copy, Check, Navigation, ArrowUp, ListChecks, Bug, Sun } from 'lucide-react'
 
 const PHONE = '9347620039'
 const INSTA_PHONE = '9901050393' // listed on Instagram
@@ -18,10 +18,10 @@ const IMG = {
   workers: '/img/workers.jpg',
 }
 const categories = [
-  { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Premium Hybrid Seeds', tag: 'Cotton · Maize · Chilli & more', text: 'Premium hybrid seeds for cotton, maize, chilli and more. Tell us your crop and acreage — availability confirmed on WhatsApp.' },
-  { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'Top-quality range', text: 'Top-quality fertilizers for field crops. We confirm what is in stock and the current price before you travel to the shop.' },
-  { accent:'#2e7d5b', icon: ShieldCheck, img: IMG.seedlings, title: 'Pesticides & Plant Care', tag: 'Protection inputs', text: 'Top-quality pesticides and plant-care inputs. Send a photo of the crop problem on WhatsApp and ask what suits your crop.' },
-  { accent:'#6b4a2b', icon: Tractor, img: IMG.paddy, title: 'Crop Nutrition & Enquiries', tag: 'Ask before you buy', text: 'Nutrition matched to your crop stage, and straight guidance before you buy — your trusted partner for high-yielding crops.' },
+  { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Premium Hybrid Seeds', tag: 'Cotton · Maize · Chilli & more', text: 'Premium hybrid seeds for cotton, maize, chilli and more. Tell us your crop and acreage — availability confirmed on WhatsApp.', ask:['Crop name','Acreage / quantity needed','When you plan to sow'] },
+  { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'Top-quality range', text: 'Top-quality fertilizers for field crops. We confirm what is in stock and the current price before you travel to the shop.', ask:['Crop and its stage','Quantity you need','When you will visit'] },
+  { accent:'#2e7d5b', icon: ShieldCheck, img: IMG.seedlings, title: 'Pesticides & Plant Care', tag: 'Protection inputs', text: 'Top-quality pesticides and plant-care inputs. Send a photo of the crop problem on WhatsApp and ask what suits your crop.', ask:['Clear photo of affected leaves','Crop name and stage','How much of the field is affected'] },
+  { accent:'#6b4a2b', icon: Tractor, img: IMG.paddy, title: 'Crop Nutrition & Enquiries', tag: 'Ask before you buy', text: 'Nutrition matched to your crop stage, and straight guidance before you buy — your trusted partner for high-yielding crops.', ask:['Crop name and stage','What you are seeing in the field','Acreage'] },
 ]
 const nav = [['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
@@ -34,6 +34,111 @@ function useReveal() {
   }, [])
 }
 const R = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => <div className={`reveal ${className}`}>{children}</div>
+
+function Loader() {
+  const [gone, setGone] = useState(false)
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = setTimeout(() => setGone(true), reduced ? 60 : 1050)
+    return () => clearTimeout(t)
+  }, [])
+  if (gone) return null
+  return <div className="loader" aria-hidden="true">
+    <div className="loader-inner">
+      <div className="loader-mark"><img src="/logo.jpg" alt="" /><span className="loader-ring" /><span className="loader-sprout"><Sprout size={22} /></span></div>
+      <p className="font-display text-2xl sm:text-3xl text-cream mt-5">Sri Doddaraya Traders</p>
+      <p className="text-harvest text-[11px] font-bold tracking-[0.22em] mt-1.5">RAVI TRADERS · FARMERS ADDA · RAICHUR</p>
+      <div className="loader-bar"><span /></div>
+      <p className="text-cream/70 text-sm mt-3">Better nutrition · Better yield · Better tomorrow</p>
+    </div>
+  </div>
+}
+
+function CopyBtn({ text, label }: { text: string; label: string }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text) } catch { /* clipboard unavailable */ }
+    setDone(true); setTimeout(() => setDone(false), 1800)
+  }
+  return <button onClick={copy} className="copy-btn" aria-live="polite">{done ? <Check size={15} /> : <Copy size={15} />} {done ? 'Copied' : label}</button>
+}
+
+const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
+
+function CropChips() {
+  const crops = ['Cotton', 'Maize', 'Chilli', 'Another crop']
+  return <div className="flex flex-wrap gap-2.5">
+    {crops.map(c => <a key={c} target="_blank" rel="noreferrer"
+      href={WA(c === 'Another crop' ? 'Hello Ravi Traders, I have a farm enquiry for my crop. Please guide me.' : `Hello Ravi Traders, I grow ${c.toLowerCase()}. Please share seed / input availability and price for ${c.toLowerCase()}.`)}
+      className="crop-chip"><Sprout size={16} /> {c} enquiry <ArrowRight size={14} /></a>)}
+  </div>
+}
+
+function AtGlance() {
+  const rows: any[] = [
+    [MapPin, 'Shop', 'Gunj Main Rd, Osman Gunj, Raichur 584102', MAPS],
+    [Clock, 'Hours', 'Monday – Saturday · 9 AM – 10 PM', null],
+    [Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`],
+    [Phone, 'Also on Instagram', INSTA_PHONE, `tel:+91${INSTA_PHONE}`],
+    [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA],
+    [Mail, 'Email', EMAIL, `mailto:${EMAIL}`],
+  ]
+  return <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {rows.map(([Icon, l, v, h]) => {
+      const inner = <><span className="p-3 rounded-2xl bg-field/10 text-field shrink-0"><Icon size={22} /></span>
+        <span className="min-w-0"><span className="text-[11px] font-bold tracking-[0.16em] text-gold">{l.toUpperCase()}</span>
+        <span className="block font-bold text-leaf mt-0.5 break-words">{v}</span></span></>
+      const cls = 'flex items-center gap-4 bg-white rounded-3xl p-5 border border-leaf/10 h-full'
+      return <R key={l + v}>{h
+        ? <a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={`${cls} hover:shadow-xl hover:-translate-y-0.5 transition`}>{inner}</a>
+        : <div className={cls}>{inner}</div>}</R>
+    })}
+  </div>
+}
+
+function StageGuide() {
+  const stages: any[] = [
+    [Sprout, 'Sowing time', 'Premium Hybrid Seeds', 'Cotton, maize, chilli and more. Share crop + acreage and ask what is available before you come.'],
+    [Sun, 'Crop is growing', 'Fertilizers & Crop Nutrition', 'Share the crop and its stage. The shop confirms stock and today’s price on WhatsApp.'],
+    [Bug, 'Problem in the field', 'Pesticides & Plant Care', 'Send a clear photo of the affected leaves or field and ask what suits your crop.'],
+  ]
+  return <div className="grid md:grid-cols-3 gap-5">
+    {stages.map(([Icon, t, need, d], i) => <R key={t} className={i === 1 ? 'md:translate-y-4' : ''}>
+      <article className="bg-white rounded-[2rem] p-7 border border-leaf/10 shadow-md shadow-leaf/5 h-full flex flex-col">
+        <span className="inline-flex w-fit p-4 rounded-full bg-harvest/25 text-leaf ring-4 ring-harvest/20"><Icon size={26} /></span>
+        <p className="text-xs font-bold tracking-[0.18em] text-gold mt-5">{t.toUpperCase()}</p>
+        <h3 className="font-display text-2xl text-leaf mt-1">{need}</h3>
+        <p className="mt-2.5 text-ink/75 leading-relaxed flex-1">{d}</p>
+        <a href={WA(`Hello Ravi Traders, my crop stage is: ${t}. I need: ${need}. Please guide me.`)} target="_blank" rel="noreferrer" className="btn btn-leaf mt-5 w-full justify-between">Ask for this stage <span className="arr"><ArrowRight size={15} /></span></a>
+      </article></R>)}
+  </div>
+}
+
+function VisitChecklist() {
+  const items = ['Your crop name (cotton, maize, chilli…)', 'Acreage / roughly how much you need', 'Photo of the crop problem, if any', 'When you plan to visit the shop', 'Your name and phone number']
+  const [tick, setTick] = useState<boolean[]>(items.map(() => false))
+  const ready = tick.filter(Boolean).length
+  const msg = `Hello Ravi Traders, I am planning to visit. I have ready: ${items.filter((_, i) => tick[i]).join('; ') || 'my enquiry'}. Please confirm price and stock.`
+  return <div className="bg-leaf text-cream rounded-[2rem] p-6 sm:p-9 relative overflow-hidden h-full">
+    <img src={IMG.rows} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" loading="lazy" />
+    <div className="relative">
+      <p className="inline-flex items-center gap-2 text-harvest text-xs font-bold tracking-[0.18em]"><ListChecks size={16} /> BEFORE YOU VISIT</p>
+      <h3 className="font-display text-3xl sm:text-4xl mt-2">Keep these ready, save a trip</h3>
+      <p className="text-cream/80 mt-2.5 leading-relaxed">Tick what you have, then send it on WhatsApp. The shop confirms price and stock before you travel.</p>
+      <div className="mt-6 space-y-2.5">
+        {items.map((t, i) => <button key={t} onClick={() => setTick(tick.map((v, j) => j === i ? !v : v))}
+          aria-pressed={tick[i]} className={`check-row ${tick[i] ? 'on' : ''}`}>
+          <span className="check-box">{tick[i] && <Check size={16} />}</span><span className="text-left">{t}</span>
+        </button>)}
+      </div>
+      <div className="mt-6 flex items-center gap-4">
+        <div className="flex-1 h-2.5 rounded-full bg-white/15 overflow-hidden"><div className="h-full bg-harvest rounded-full transition-all duration-500" style={{ width: `${ready / items.length * 100}%` }} /></div>
+        <span className="font-bold text-harvest whitespace-nowrap">{ready}/{items.length} ready</span>
+      </div>
+      <a href={WA(msg)} target="_blank" rel="noreferrer" className="btn btn-wa mt-6 w-full justify-center"><span className="ic"><MessageCircle size={19} /></span> Send this on WhatsApp <span className="arr"><ArrowRight size={15} /></span></a>
+    </div>
+  </div>
+}
 
 function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
@@ -62,21 +167,30 @@ function Header({ path }: { path: string }) {
 }
 
 function EnquiryForm() {
-  const [f, setF] = useState({ name: '', crop: '', need: 'Premium Hybrid Seeds', msg: '' })
-  const send = () => window.open(WA(`Hello Ravi Traders (Sri Doddaraya Traders), I am ${f.name || 'a farmer'}. Crop: ${f.crop || '-'}. I need: ${f.need}. ${f.msg}`), '_blank')
+  const [f, setF] = useState({ name: '', crop: '', need: 'Premium Hybrid Seeds', qty: '', visit: '', msg: '' })
+  const text = `Hello Ravi Traders (Sri Doddaraya Traders), I am ${f.name || 'a farmer'}. Crop: ${f.crop || '-'}. I need: ${f.need}.${f.qty ? ` Quantity/acreage: ${f.qty}.` : ''}${f.visit ? ` I plan to visit: ${f.visit}.` : ''}${f.msg ? ` ${f.msg}` : ''} Please confirm availability and price.`
+  const send = () => window.open(WA(text), '_blank')
   const input = 'w-full rounded-2xl border border-leaf/20 bg-cream/60 px-4 py-3.5 outline-none focus:ring-2 focus:ring-field focus:bg-white transition'
+  const label = 'block text-xs font-bold tracking-wide text-leaf mb-1.5'
   return <div className="bg-white rounded-[2rem] p-5 sm:p-8 shadow-2xl shadow-leaf/15 border border-leaf/10">
     <p className="text-xs font-bold tracking-[0.18em] text-gold">FASTEST WAY</p>
     <h3 className="font-display text-3xl text-leaf mt-1">Ask on WhatsApp</h3>
     <p className="text-sm text-ink/70 mt-2">Fill this, tap send — WhatsApp opens with your enquiry ready. Price and stock confirmed by the shop.</p>
-    <div className="grid sm:grid-cols-2 gap-3 mt-6">
-      <input className={input} placeholder="Your name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
-      <input className={input} placeholder="Your crop (cotton, maize, chilli…)" value={f.crop} onChange={e => setF({ ...f, crop: e.target.value })} />
-      <select className={input} value={f.need} onChange={e => setF({ ...f, need: e.target.value })}>{categories.map(c => <option key={c.title}>{c.title}</option>)}</select>
-      <input className={input} placeholder="Quantity / question" value={f.msg} onChange={e => setF({ ...f, msg: e.target.value })} />
+    <div className="mt-5"><p className={label}>QUICK CROP ENQUIRY</p><CropChips /></div>
+    <div className="grid sm:grid-cols-2 gap-3.5 mt-6">
+      <div><label className={label} htmlFor="ef-name">YOUR NAME</label><input id="ef-name" className={input} placeholder="Your name" autoComplete="name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} /></div>
+      <div><label className={label} htmlFor="ef-crop">YOUR CROP</label><input id="ef-crop" className={input} placeholder="Cotton, maize, chilli…" value={f.crop} onChange={e => setF({ ...f, crop: e.target.value })} /></div>
+      <div><label className={label} htmlFor="ef-need">WHAT YOU NEED</label><select id="ef-need" className={input} value={f.need} onChange={e => setF({ ...f, need: e.target.value })}>{categories.map(c => <option key={c.title}>{c.title}</option>)}</select></div>
+      <div><label className={label} htmlFor="ef-qty">QUANTITY / ACREAGE</label><input id="ef-qty" className={input} placeholder="e.g. 2 acres / 5 bags" value={f.qty} onChange={e => setF({ ...f, qty: e.target.value })} /></div>
+      <div><label className={label} htmlFor="ef-visit">WHEN WILL YOU VISIT?</label><input id="ef-visit" className={input} placeholder="e.g. Tomorrow morning" value={f.visit} onChange={e => setF({ ...f, visit: e.target.value })} /></div>
+      <div><label className={label} htmlFor="ef-msg">YOUR QUESTION</label><input id="ef-msg" className={input} placeholder="Anything else?" value={f.msg} onChange={e => setF({ ...f, msg: e.target.value })} /></div>
+    </div>
+    <div className="mt-5 rounded-2xl bg-field/[0.07] ring-1 ring-field/15 p-4">
+      <p className="text-[11px] font-bold tracking-[0.16em] text-field">MESSAGE PREVIEW</p>
+      <p className="text-sm text-ink/80 mt-1.5 leading-relaxed">{text}</p>
     </div>
     <button onClick={send} className="btn btn-leaf mt-5 w-full justify-center"><Send size={18} /> Send enquiry on WhatsApp <span className="arr"><ArrowRight size={15} /></span></button>
-    <p className="text-xs text-ink/55 mt-3 text-center">Shop hours: Monday to Saturday, 9 AM – 10 PM</p>
+    <p className="text-xs text-ink/55 mt-3 text-center">Shop hours: Monday to Saturday, 9 AM – 10 PM · Crop problem? Attach a photo in WhatsApp after sending.</p>
   </div>
 }
 
@@ -92,6 +206,8 @@ function CategoryCards() {
       </div>
       <div className="p-6 pt-5">
         <p className="text-ink/75 leading-relaxed">{c.text}</p>
+        <p className="text-[11px] font-bold tracking-[0.16em] text-gold mt-5">TELL US ON WHATSAPP</p>
+        <ul className="mt-2 space-y-1.5 text-sm text-ink/75">{c.ask.map(a => <li key={a} className="flex gap-2"><Check size={16} className="text-field shrink-0 mt-0.5" />{a}</li>)}</ul>
         <a href={WA(`Hello Ravi Traders, I want to enquire about ${c.title}. Please share availability and price.`)} target="_blank" rel="noreferrer" className="btn btn-leaf mt-5 w-full justify-between">Ask price &amp; stock <span className="arr"><ArrowRight size={15} /></span></a>
       </div>
     </article></R>)}</div>
@@ -102,6 +218,12 @@ const faqs = [
   ['What should I tell you in my enquiry?', 'Your name, your crop, what you need and roughly how much. If it is a crop problem, send a clear photo of the affected leaves or field.'],
   ['Where is the shop?', `${ADDRESS}. Open Monday to Saturday, 9 AM to 10 PM.`],
   ['Can I call instead of messaging?', `Yes — call ${PHONE} during shop hours, or tap any WhatsApp button on this page.`],
+  ['Which crops do you cover?', 'Premium hybrid seeds are listed for cotton, maize, chilli and more, with top-quality pesticides and fertilizers. For any other crop, message the shop and ask.'],
+  ['Do you have cotton seed KDCHH 202 BG II?', 'It has been seen at the shop (Bollgard II). Stock changes, so confirm availability and price on WhatsApp before visiting.'],
+  ['What about brands and pack sizes?', 'Exact brands and pack sizes are confirmed by the shop on WhatsApp or in store — they are not listed here so nothing outdated is shown.'],
+  ['Is the shop open on Sunday?', 'Listed hours are Monday to Saturday, 9 AM to 10 PM. Please call or message to confirm Sunday before travelling.'],
+  ['What is the second phone number?', `${INSTA_PHONE} is also listed on our Instagram page @ravi_tradersofficial. WhatsApp enquiries on this website go to ${PHONE}.`],
+  ['How do I reach the shop?', `${ADDRESS}. Use the Google Maps button on the Contact page, or search the plus code 6975+PPR Raichur.`],
 ]
 function Faq() {
   const [open, setOpen] = useState(0)
@@ -157,6 +279,18 @@ function Home() {
       <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">What farmers come here for</h2>
       <p className="mt-3 text-ink/70 max-w-2xl text-lg">Prices and stock change with the season, so we confirm both on WhatsApp — no old rates sitting on a website.</p></R>
       <div className="mt-10 sm:mb-6"><CategoryCards /></div>
+      <R><div className="mt-14 sm:mt-20 rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-6 sm:p-9">
+        <p className="text-xs font-bold tracking-[0.2em] text-gold">START WITH YOUR CROP</p>
+        <h3 className="font-display text-3xl sm:text-4xl text-leaf mt-2">One tap, enquiry ready</h3>
+        <p className="mt-2.5 text-ink/70 text-lg">Pick your crop — WhatsApp opens with the message written. Just press send.</p>
+        <div className="mt-6"><CropChips /></div>
+      </div></R>
+    </section>
+    <section className="max-w-7xl mx-auto px-4 pb-16 sm:pb-20">
+      <R><p className="text-xs font-bold tracking-[0.2em] text-gold">BY CROP STAGE</p>
+      <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">What stage is your crop at?</h2>
+      <p className="mt-3 text-ink/70 max-w-2xl text-lg">Start from where your field is today. The shop confirms what is available and what suits your crop — no guesswork from a price list.</p></R>
+      <div className="mt-10 sm:mb-4"><StageGuide /></div>
     </section>
     <section className="bg-leaf text-cream relative overflow-hidden">
       <img src={IMG.rows} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" loading="lazy" />
@@ -182,6 +316,18 @@ function Home() {
         <p className="mt-5 text-ink/75 leading-relaxed text-lg">Founded by <strong>G Ravi Yadav</strong>, with <strong>G Raju Yadav</strong> at the shop, Ravi Traders serves farmers around Garladinne and Raichur from Gunj Main Road, Osman Gunj.</p>
         <p className="mt-3 text-ink/75 leading-relaxed">Bring your crop problem — or just send a photo on WhatsApp — and ask what actually suits your field and stage of growth.</p>
         <a href="/about" className="btn btn-leaf mt-6">About the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
+    </section>
+    <section className="max-w-7xl mx-auto px-4 pb-16 sm:pb-20 grid lg:grid-cols-2 gap-8 items-stretch">
+      <R className="h-full"><VisitChecklist /></R>
+      <R><p className="text-xs font-bold tracking-[0.2em] text-gold">SHOP AT A GLANCE</p>
+        <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Everything, in one place</h2>
+        <AtGlance />
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <CopyBtn text={ADDRESS} label="Copy address" />
+          <CopyBtn text={PHONE} label="Copy phone" />
+          <a href={MAPS} target="_blank" rel="noreferrer" className="copy-btn"><Navigation size={15} /> Directions</a>
+        </div>
+      </R>
     </section>
     <section className="bg-white border-y border-leaf/10"><div className="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10">
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">QUESTIONS</p>
@@ -235,6 +381,9 @@ function Products() {
           <a href={WA('Hello Ravi Traders, I want to enquire about cotton seed KDCHH 202 BG II Bollgard II. Please share availability and price.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask availability <span className="arr"><ArrowRight size={15} /></span></a>
         </div></div></R>
       <CategoryCards />
+      <R><h2 className="font-display text-4xl text-leaf mt-20">Shop by crop stage</h2>
+      <p className="mt-3 text-ink/70 text-lg max-w-2xl">Sowing, growing, or a problem in the field — start from your stage and ask on WhatsApp.</p></R>
+      <div className="mt-9 sm:mb-4"><StageGuide /></div>
       <div className="mt-16 grid lg:grid-cols-2 gap-8 items-start">
         <R><h2 className="font-display text-4xl text-leaf">Not sure what to ask for?</h2>
           <p className="mt-4 text-ink/75 leading-relaxed text-lg">Tell us the crop, its stage, and what you are seeing in the field. A clear photo on WhatsApp helps more than a long description.</p>
@@ -244,6 +393,11 @@ function Products() {
             <li className="flex gap-3"><Clock className="text-field shrink-0" /> When you plan to visit the shop</li>
           </ul></R>
         <R><EnquiryForm /></R>
+      </div>
+      <div className="mt-14 grid lg:grid-cols-2 gap-8 items-stretch">
+        <R className="h-full"><VisitChecklist /></R>
+        <R><p className="text-xs font-bold tracking-[0.2em] text-gold">QUESTIONS</p>
+          <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Before you buy</h2><Faq /></R>
       </div>
     </section>
   </>
@@ -264,6 +418,30 @@ function About() {
           <li className="flex gap-3"><Instagram className="text-field shrink-0" /> <a href={INSTA} target="_blank" rel="noreferrer" className="font-bold">@ravi_tradersofficial</a></li>
         </ul>
         <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-leaf mt-8"><MessageCircle /> Message the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
+    </section>
+    <section className="max-w-7xl mx-auto px-4 pb-14">
+      <R><p className="text-xs font-bold tracking-[0.2em] text-gold">THE PEOPLE</p>
+      <h2 className="font-display text-4xl text-leaf mt-2">Who you will meet</h2></R>
+      <div className="grid sm:grid-cols-2 gap-5 mt-9">
+        {[['G Ravi Yadav', 'Founder', 'The name behind Ravi Traders — Farmers Adda at Garladinne, Raichur.'],
+          ['G Raju Yadav', 'At the shop', 'Your contact at the Osman Gunj shop for seeds, pesticides, fertilizers and crop enquiries.']].map(([n, r, d]) =>
+          <R key={n}><article className="bg-white rounded-[2rem] p-7 border border-leaf/10 shadow-md shadow-leaf/5 h-full">
+            <span className="inline-flex p-4 rounded-full bg-harvest/25 text-leaf ring-4 ring-harvest/20"><Leaf size={26} /></span>
+            <h3 className="font-display text-3xl text-leaf mt-5">{n}</h3>
+            <p className="text-xs font-bold tracking-[0.18em] text-gold mt-1">{r.toUpperCase()}</p>
+            <p className="mt-3 text-ink/75 leading-relaxed">{d}</p>
+          </article></R>)}
+      </div>
+      <R><div className="mt-10 rounded-[2rem] bg-leaf text-cream p-7 sm:p-10 relative overflow-hidden">
+        <img src={IMG.sunset} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
+        <div className="relative grid md:grid-cols-3 gap-7">
+          {[['Better nutrition', 'Inputs matched to your crop and its stage — ask before you buy.'],
+            ['Better yield', 'Premium hybrid seeds for cotton, maize, chilli and more, with plant care when the field needs it.'],
+            ['Better tomorrow', 'Honest price and stock confirmation on WhatsApp, so no wasted trip to the shop.']].map(([t, d]) =>
+            <div key={t}><h3 className="font-display text-2xl text-harvest">{t}</h3><p className="mt-2 text-cream/85 leading-relaxed">{d}</p></div>)}
+        </div></div></R>
+      <R><h2 className="font-display text-4xl text-leaf mt-14 mb-7">Shop at a glance</h2></R>
+      <AtGlance />
     </section>
     <section className="max-w-7xl mx-auto px-4 pb-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[[IMG.rows, 'Young crop rows'], [IMG.seedlings, 'Seedlings in hand'], [IMG.sunset, 'Field at sunset'], [IMG.paddy, 'Paddy field work']].map(([src, alt]) =>
@@ -293,14 +471,46 @@ function Contact() {
         </div>
         <R><EnquiryForm /></R>
       </div>
+      <R><h2 className="font-display text-4xl text-leaf mt-16">Fastest way for your need</h2></R>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        {[[MessageCircle, 'Price & stock', `WhatsApp ${PHONE}`, WA('Hello Ravi Traders, please confirm availability and price.')],
+          [Camera, 'Crop problem', 'Send a photo on WhatsApp', WA('Hello Ravi Traders, I have a crop problem. I will send a photo, please guide me.')],
+          [Navigation, 'Reaching the shop', 'Google Maps directions', MAPS],
+          [Instagram, 'Shop updates', '@ravi_tradersofficial', INSTA]].map(([Icon, t, d, h]: any) =>
+          <R key={t}><a href={h} target="_blank" rel="noreferrer" className="block bg-white rounded-3xl p-6 border border-leaf/10 hover:shadow-xl hover:-translate-y-0.5 transition h-full">
+            <span className="inline-flex p-3.5 rounded-2xl bg-field/10 text-field"><Icon size={24} /></span>
+            <h3 className="font-display text-xl text-leaf mt-4">{t}</h3><p className="text-sm text-ink/70 mt-1">{d}</p>
+          </a></R>)}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2.5">
+        <CopyBtn text={ADDRESS} label="Copy address" />
+        <CopyBtn text={PHONE} label="Copy phone" />
+        <CopyBtn text={EMAIL} label="Copy email" />
+      </div>
+      <div className="mt-14 grid lg:grid-cols-2 gap-8 items-stretch">
+        <R className="h-full"><VisitChecklist /></R>
+        <R><p className="text-xs font-bold tracking-[0.2em] text-gold">QUESTIONS</p>
+          <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Before you visit</h2><Faq /></R>
+      </div>
     </section>
   </>
 }
 
 export default function App() {
   useReveal()
+  const [scroll, setScroll] = useState(0)
+  useEffect(() => {
+    const on = () => {
+      const h = document.documentElement
+      setScroll(h.scrollHeight > h.clientHeight ? h.scrollTop / (h.scrollHeight - h.clientHeight) : 0)
+    }
+    on(); window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   return <div className="min-h-screen flex flex-col">
+    <Loader />
+    <div className="scroll-progress" style={{ transform: `scaleX(${scroll})` }} aria-hidden="true" />
     <Header path={path} />
     <main className="flex-1">{path === '/products' ? <Products /> : path === '/about' ? <About /> : path === '/contact' ? <Contact /> : <Home />}</main>
     <footer className="bg-leaf text-cream relative overflow-hidden">
@@ -333,6 +543,7 @@ export default function App() {
         </span></div></div>
     </footer>
     <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" aria-label="WhatsApp the shop" className="fixed bottom-5 right-5 z-50 hidden sm:block bg-field text-white p-4 rounded-full shadow-2xl shadow-leaf/40 hover:bg-leaf transition"><MessageCircle size={26} /></a>
+    {scroll > 0.25 && <button aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="back-top"><ArrowUp size={20} /></button>}
     <div className="sticky-bar">
       <a href={`tel:+91${PHONE}`} className="bg-cream text-leaf ring-2 ring-leaf"><Phone size={20} /> Call</a>
       <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="bg-[#128c4a] text-white"><MessageCircle size={21} /> WhatsApp shop</a>
