@@ -132,7 +132,8 @@ function Home() {
           </h1>
           <p className="rise3 mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Fertilizer, crop nutrition and plant care, with straight guidance before you buy.</p>
           <div className="rise4 mt-8 flex flex-wrap gap-3">
-            <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle /> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+            <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+            <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call the shop <span className="arr"><ArrowRight size={15} /></span></a>
             <a href="/products" className="btn btn-outline">See products <span className="arr"><ArrowRight size={15} /></span></a>
           </div>
           <div className="rise4 mt-8 flex flex-wrap gap-2.5 text-sm">
@@ -186,14 +187,24 @@ function Home() {
         <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Before you visit</h2><Faq /></R>
       <R><EnquiryForm /></R>
     </div></section>
+    <section className="max-w-7xl mx-auto px-4 py-14 sm:py-16">
+      <R><div className="rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-7 items-center">
+        <div><p className="text-xs font-bold tracking-[0.2em] text-gold">ON INSTAGRAM</p>
+        <h2 className="font-display text-3xl sm:text-4xl text-leaf mt-2">Follow Ravi Traders</h2>
+        <p className="mt-3 text-ink/75 text-lg leading-relaxed">Our official page is <strong>@ravi_tradersofficial</strong>. Follow it, and for price or stock, message the shop directly on WhatsApp.</p></div>
+        <div className="flex flex-col gap-3 md:w-72">
+          <a href={INSTA} target="_blank" rel="noreferrer" className="btn btn-insta"><span className="ic"><Instagram size={19} /></span> Follow on Instagram <span className="arr"><ArrowRight size={15} /></span></a>
+          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask price &amp; stock <span className="arr"><ArrowRight size={15} /></span></a>
+        </div></div></R>
+    </section>
     <section className="relative overflow-hidden bg-leaf text-cream">
       <img src={IMG.paddy} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" loading="lazy" />
       <div className="relative max-w-7xl mx-auto px-4 py-16 text-center">
         <R><h2 className="font-display text-4xl sm:text-5xl">Your crop. One message away.</h2>
         <p className="mt-3 text-cream/85">{ADDRESS}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle /> WhatsApp the shop <span className="arr"><ArrowRight size={15} /></span></a>
-          <a href={`tel:+91${PHONE}`} className="btn btn-outline"><Phone size={18} /> Call {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+          <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> WhatsApp the shop <span className="arr"><ArrowRight size={15} /></span></a>
+          <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
         </div></R>
       </div>
     </section>
@@ -310,6 +321,10 @@ export default function App() {
           </a>
         </span></div></div>
     </footer>
-    <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" aria-label="WhatsApp the shop" className="fixed bottom-5 right-5 z-50 bg-field text-white p-4 rounded-full shadow-2xl shadow-leaf/40 hover:bg-leaf transition"><MessageCircle size={26} /></a>
+    <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" aria-label="WhatsApp the shop" className="fixed bottom-5 right-5 z-50 hidden sm:block bg-field text-white p-4 rounded-full shadow-2xl shadow-leaf/40 hover:bg-leaf transition"><MessageCircle size={26} /></a>
+    <div className="sticky-bar">
+      <a href={`tel:+91${PHONE}`} className="bg-cream text-leaf ring-2 ring-leaf"><Phone size={20} /> Call</a>
+      <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="bg-[#128c4a] text-white"><MessageCircle size={21} /> WhatsApp shop</a>
+    </div>
   </div>
 }
