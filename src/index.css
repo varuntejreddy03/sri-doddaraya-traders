@@ -79,3 +79,37 @@ html{scroll-behavior:smooth;overflow-x:hidden}body{background:#fff8e7;color:#122
 @media(min-width:641px){.back-top{bottom:96px}}
 @media(max-width:640px){.crop-chip{flex:1 1 42%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.loader,.loader-inner,.loader-mark img,.loader-ring,.loader-sprout,.loader-bar span,.back-top{animation:none}.crop-chip,.copy-btn,.check-row{transition:none}}
+
+/* Chosen combo 2026-12-29: Button B Leaf Shape + Nav B Classic Shop Bar + Hero A Word Rise/Gold Shine */
+.btn{border-radius:6px 30px 6px 30px;padding:1rem 1.6rem 1.15rem;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-radius .35s,color .3s,box-shadow .35s}
+.btn::before{display:none}
+.btn::after{content:"";position:absolute;left:22px;right:22px;bottom:9px;height:3px;border-radius:999px;background:#f5c518;transform:scaleX(.25);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{transform:translateY(-2px);border-radius:30px 6px 30px 6px}
+.btn:hover::after,.btn:focus-visible::after{transform:scaleX(1)}
+.btn-gold::after,.btn-call::after{background:#0b3d24}
+.btn-leaf{background:#0b3d24;color:#fff8e7}
+.btn-call{background:#f5c518;color:#12241a;box-shadow:0 14px 28px -14px rgba(245,197,24,.8)}
+.btn-call:hover{color:#12241a}
+.btn-outline{background:#0b3d24;color:#fff8e7;box-shadow:inset 0 0 0 1.5px rgba(245,197,24,.65)}
+.btn-outline:hover{color:#fff8e7}
+.btn .ic,.btn .arr{border-radius:4px 14px 4px 14px}
+.sticky-bar a{border-radius:6px 26px 6px 26px}
+.crop-chip,.copy-btn{border-radius:5px 22px 5px 22px}
+.crop-chip:hover,.copy-btn:hover{border-radius:22px 5px 22px 5px}
+.classic-bar{background:#fff8e7;border-bottom:3px solid #f5c518;box-shadow:0 10px 26px -18px rgba(11,61,36,.45)}
+.classic-links{gap:1.35rem;font-weight:800}
+.classic-link{color:#12241a;padding:.55rem 0;border-bottom:3px solid transparent;transition:border-color .25s,color .25s}
+.classic-link:hover{color:#177245;border-color:rgba(245,197,24,.55)}
+.classic-link.on{border-color:#f5c518}
+.classic-links .btn{min-height:50px;padding:.7rem 1.25rem .85rem}
+.classic-burger{width:48px;height:48px;display:grid;place-items:center;border-radius:6px 20px 6px 20px;background:#0b3d24;color:#f5c518;cursor:pointer}
+.classic-mobile{padding:0 1rem 1rem;display:flex;flex-direction:column;font-weight:800}
+.classic-mobile-link{padding:.9rem .25rem;color:#12241a;border-bottom:2px solid rgba(11,61,36,.1)}
+.classic-mobile-link.on{border-bottom-color:#f5c518;color:#177245}
+@keyframes word-rise{from{opacity:0;transform:translateY(34px) rotate(2deg)}to{opacity:1;transform:none}}
+.hero-word{display:inline-block;opacity:0;animation:word-rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hw1{animation-delay:.15s}.hw2{animation-delay:.3s}.hw3{animation-delay:.45s}.hw4{animation-delay:.6s}.hw5{animation-delay:.75s}.hw6{animation-delay:.9s}
+.gold-shine{background:linear-gradient(100deg,#f5c518 20%,#fff6c9 45%,#f5c518 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:word-rise .8s cubic-bezier(.2,.7,.2,1) .45s both,gold-shine 2.6s linear infinite}
+@keyframes gold-shine{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.hero-word,.gold-shine{animation:none;opacity:1;transform:none}.btn,.btn::after,.classic-link{transition:none}}
+@media(min-width:768px){.classic-burger{display:none}}

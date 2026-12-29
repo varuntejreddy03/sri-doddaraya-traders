@@ -148,21 +148,21 @@ function Header({ path }: { path: string }) {
       <span className="inline-flex items-center gap-1.5"><Clock size={14} /> Mon–Sat · 9 AM – 10 PM</span>
       <span className="hidden sm:inline-flex items-center gap-1.5"><MapPin size={14} /> Osman Gunj, Raichur</span>
       <a href={`tel:+91${PHONE}`} className="inline-flex items-center gap-1.5 font-bold text-harvest"><Phone size={14} /> {PHONE}</a></div></div>
-    <div className="bg-cream/95 backdrop-blur border-b border-leaf/10 shadow-sm shadow-leaf/5">
+    <div className="classic-bar">
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
         <a href="/" className="flex items-center gap-3 min-w-0">
           <img src="/logo.jpg" alt="Ravi Traders logo" className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover object-top ring-2 ring-harvest shrink-0" />
           <span className="min-w-0"><span className="block font-display text-base sm:text-2xl text-leaf leading-tight truncate">Sri Doddaraya Traders</span>
           <span className="block text-[10px] sm:text-xs text-field font-bold tracking-[0.14em]">RAVI TRADERS · FARMERS ADDA · RAICHUR</span></span>
         </a>
-        <nav className="hidden md:flex items-center gap-1 font-semibold bg-white/70 ring-1 ring-leaf/10 rounded-full p-1.5">
-          {nav.map(([h, l]) => <a key={h} href={h} className={`px-4 py-2.5 rounded-full transition ${path === h ? 'bg-leaf text-cream' : 'hover:bg-leaf/10 text-leaf'}`}>{l}</a>)}
+        <nav className="classic-links hidden md:flex items-center">
+          {nav.map(([h, l]) => <a key={h} href={h} className={`classic-link ${path === h ? 'on' : ''}`}>{l}</a>)}
           <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold ml-2 !py-2.5 !px-5"><MessageCircle size={18} /> WhatsApp <span className="arr"><ArrowRight size={15} /></span></a>
         </nav>
-        <button aria-label="Menu" onClick={() => setOpen(!open)} className="md:hidden p-3 rounded-full bg-leaf text-cream shrink-0">{open ? <X /> : <Menu />}</button>
+        <button aria-label="Menu" onClick={() => setOpen(!open)} className="classic-burger md:hidden shrink-0" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
       </div>
-      {open && <nav className="md:hidden px-4 pb-4 flex flex-col gap-1 font-semibold">{nav.map(([h, l]) => <a key={h} href={h} className="py-3 px-3 rounded-xl border-b border-leaf/10 text-leaf">{l}</a>)}
-        <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} className="mt-3 bg-harvest text-ink px-5 py-3.5 rounded-full text-center font-bold">WhatsApp the shop</a></nav>}
+      {open && <nav className="classic-mobile md:hidden">{nav.map(([h, l]) => <a key={h} href={h} className={`classic-mobile-link ${path === h ? 'on' : ''}`}>{l}</a>)}
+        <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} className="btn btn-gold mt-3 w-full justify-center">WhatsApp the shop</a></nav>}
     </div>
   </header>
 }
@@ -250,9 +250,9 @@ function Home() {
         <div>
           <p className="rise inline-flex items-center gap-2 bg-harvest text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide"><Leaf size={15} /> FARMERS ADDA · GARLADINNE · RAICHUR</p>
           <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,.45)] font-display text-[2.9rem] leading-[1.02] sm:text-8xl mt-6 tracking-tight">
-            <span className="rise block">Better nutrition.</span>
-            <span className="rise2 block"><span className="gold-text">Better</span> <span className="outline-word">yield.</span></span>
-            <span className="rise3 block">Better tomorrow.</span>
+            <span className="block"><span className="hero-word hw1">Better</span> <span className="hero-word hw2">nutrition.</span></span>
+            <span className="block"><span className="hero-word hw3 gold-shine">Better</span> <span className="hero-word hw4 outline-word">yield.</span></span>
+            <span className="block"><span className="hero-word hw5">Better</span> <span className="hero-word hw6">tomorrow.</span></span>
           </h1>
           <p className="rise3 [text-shadow:0_1px_12px_rgba(0,0,0,.65)] mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
           <div className="rise4 mt-8 flex flex-wrap gap-3">
@@ -367,7 +367,7 @@ function PageHero({ title, sub, img, alt }: { title: string; sub: string; img: s
     <div className="absolute inset-0 bg-gradient-to-t from-leaf/80 via-transparent to-leaf/25" />
     <div className="relative max-w-7xl mx-auto px-4 pt-12 pb-16 sm:py-20 grid lg:grid-cols-[1.1fr_.9fr] gap-9 lg:gap-12 items-center">
       <div>
-        <h1 className="rise font-display text-5xl sm:text-6xl">{title}</h1>
+        <h1 className="font-display text-5xl sm:text-6xl">{title.split(' ').map((w, i) => <span key={i} className="hero-word" style={{ animationDelay: `${0.15 + i * 0.14}s` }}>{w}{i < title.split(' ').length - 1 ? '\u00a0' : ''}</span>)}</h1>
         <p className="rise2 mt-4 text-cream/95 max-w-2xl text-lg leading-relaxed">{sub}</p>
       </div>
       <div className="rise3 relative max-w-md w-full mx-auto lg:max-w-none">
