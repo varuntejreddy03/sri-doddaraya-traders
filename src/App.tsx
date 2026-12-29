@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Phone, MessageCircle, MapPin, Clock, Mail, Instagram, Menu, X, Sprout, Leaf, ShieldCheck, PackageCheck, ArrowRight, Send, ChevronDown, Camera, Tractor, Wheat } from 'lucide-react'
 
 const PHONE = '9347620039'
+const INSTA_PHONE = '9901050393' // listed on Instagram
 const WA = (msg: string) => `https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`
 const EMAIL = 'grajuyadav114@gmail.com'
 const ADDRESS = '6975+PPR, Gunj Main Rd, Osman Gunj, Raichur, Karnataka 584102'
@@ -17,10 +18,10 @@ const IMG = {
   workers: '/img/workers.jpg',
 }
 const categories = [
-  { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'For field crops', text: 'Tell us your crop and acreage on WhatsApp. We confirm what is in stock and the current price before you travel to the shop.' },
-  { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Crop Nutrition', tag: 'Every growth stage', text: 'Nutrition matched to the stage your crop is in — the promise on our board: better nutrition, better yield, better tomorrow.' },
-  { accent:'#2e7d5b', icon: ShieldCheck, img: IMG.seedlings, title: 'Plant Care', tag: 'Protection inputs', text: 'Crop protection and plant-care inputs. Send a photo of the problem on WhatsApp and ask what suits your crop.' },
-  { accent:'#6b4a2b', icon: Tractor, img: IMG.paddy, title: 'Farm Enquiries', tag: 'Ask before you buy', text: 'Not sure what your field needs? Call or message the shop — we guide you before you buy, not after.' },
+  { accent:'#177245', icon: Sprout, img: IMG.shoots, title: 'Premium Hybrid Seeds', tag: 'Cotton · Maize · Chilli & more', text: 'Premium hybrid seeds for cotton, maize, chilli and more. Tell us your crop and acreage — availability confirmed on WhatsApp.' },
+  { accent:'#d9a400', icon: PackageCheck, img: IMG.soil, title: 'Fertilizers', tag: 'Top-quality range', text: 'Top-quality fertilizers for field crops. We confirm what is in stock and the current price before you travel to the shop.' },
+  { accent:'#2e7d5b', icon: ShieldCheck, img: IMG.seedlings, title: 'Pesticides & Plant Care', tag: 'Protection inputs', text: 'Top-quality pesticides and plant-care inputs. Send a photo of the crop problem on WhatsApp and ask what suits your crop.' },
+  { accent:'#6b4a2b', icon: Tractor, img: IMG.paddy, title: 'Crop Nutrition & Enquiries', tag: 'Ask before you buy', text: 'Nutrition matched to your crop stage, and straight guidance before you buy — your trusted partner for high-yielding crops.' },
 ]
 const nav = [['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
@@ -61,7 +62,7 @@ function Header({ path }: { path: string }) {
 }
 
 function EnquiryForm() {
-  const [f, setF] = useState({ name: '', crop: '', need: 'Fertilizers', msg: '' })
+  const [f, setF] = useState({ name: '', crop: '', need: 'Premium Hybrid Seeds', msg: '' })
   const send = () => window.open(WA(`Hello Ravi Traders (Sri Doddaraya Traders), I am ${f.name || 'a farmer'}. Crop: ${f.crop || '-'}. I need: ${f.need}. ${f.msg}`), '_blank')
   const input = 'w-full rounded-2xl border border-leaf/20 bg-cream/60 px-4 py-3.5 outline-none focus:ring-2 focus:ring-field focus:bg-white transition'
   return <div className="bg-white rounded-[2rem] p-5 sm:p-8 shadow-2xl shadow-leaf/15 border border-leaf/10">
@@ -70,7 +71,7 @@ function EnquiryForm() {
     <p className="text-sm text-ink/70 mt-2">Fill this, tap send — WhatsApp opens with your enquiry ready. Price and stock confirmed by the shop.</p>
     <div className="grid sm:grid-cols-2 gap-3 mt-6">
       <input className={input} placeholder="Your name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
-      <input className={input} placeholder="Your crop (cotton, paddy…)" value={f.crop} onChange={e => setF({ ...f, crop: e.target.value })} />
+      <input className={input} placeholder="Your crop (cotton, maize, chilli…)" value={f.crop} onChange={e => setF({ ...f, crop: e.target.value })} />
       <select className={input} value={f.need} onChange={e => setF({ ...f, need: e.target.value })}>{categories.map(c => <option key={c.title}>{c.title}</option>)}</select>
       <input className={input} placeholder="Quantity / question" value={f.msg} onChange={e => setF({ ...f, msg: e.target.value })} />
     </div>
@@ -110,7 +111,7 @@ function Faq() {
 }
 
 function Marquee() {
-  const items = ['Fertilizers', 'Crop Nutrition', 'Plant Care', 'Farm Enquiries', 'Farmers Adda', 'Garladinne · Raichur']
+  const items = ['Premium Hybrid Seeds', 'Cotton · Maize · Chilli', 'Pesticides', 'Fertilizers', 'Farmers Adda', 'Garladinne · Raichur']
   const row = [...items, ...items]
   return <div className="bg-harvest text-ink overflow-hidden py-3 border-y-4 border-leaf/90"><div className="marquee flex gap-10 whitespace-nowrap font-display text-lg w-max">
     {row.map((t, i) => <span key={i} className="inline-flex items-center gap-10">{t}<Wheat size={18} /></span>)}</div></div>
@@ -130,7 +131,7 @@ function Home() {
             <span className="rise2 block"><span className="gold-text">Better</span> <span className="outline-word">yield.</span></span>
             <span className="rise3 block">Better tomorrow.</span>
           </h1>
-          <p className="rise3 mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Fertilizer, crop nutrition and plant care, with straight guidance before you buy.</p>
+          <p className="rise3 mt-6 text-base sm:text-lg text-cream/90 max-w-xl leading-relaxed">Sri Doddaraya Traders — Ravi Traders, your farm-input shop at Osman Gunj, Raichur. Premium hybrid seeds, pesticides and fertilizers — your trusted partner for high-yielding crops, with straight guidance before you buy.</p>
           <div className="rise4 mt-8 flex flex-wrap gap-3">
             <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
             <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Call the shop <span className="arr"><ArrowRight size={15} /></span></a>
@@ -191,7 +192,7 @@ function Home() {
       <R><div className="rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-7 items-center">
         <div><p className="text-xs font-bold tracking-[0.2em] text-gold">ON INSTAGRAM</p>
         <h2 className="font-display text-3xl sm:text-4xl text-leaf mt-2">Follow Ravi Traders</h2>
-        <p className="mt-3 text-ink/75 text-lg leading-relaxed">Our official page is <strong>@ravi_tradersofficial</strong>. Follow it, and for price or stock, message the shop directly on WhatsApp.</p></div>
+        <p className="mt-3 text-ink/75 text-lg leading-relaxed">Our official page is <strong>@ravi_tradersofficial</strong> — shop and farmers' field updates. Follow it, and for price or stock, message the shop directly on WhatsApp.</p></div>
         <div className="flex flex-col gap-3 md:w-72">
           <a href={INSTA} target="_blank" rel="noreferrer" className="btn btn-insta"><span className="ic"><Instagram size={19} /></span> Follow on Instagram <span className="arr"><ArrowRight size={15} /></span></a>
           <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask price &amp; stock <span className="arr"><ArrowRight size={15} /></span></a>
@@ -224,7 +225,16 @@ function PageHero({ title, sub, img }: { title: string; sub: string; img: string
 function Products() {
   return <>
     <PageHero title="Products & enquiries" img={IMG.shoots} sub="We keep the list honest: categories below, exact brands, pack sizes and today's price confirmed on WhatsApp or at the shop." />
-    <section className="max-w-7xl mx-auto px-4 py-14"><CategoryCards />
+    <section className="max-w-7xl mx-auto px-4 py-14">
+      <R><div className="mb-10 rounded-[2rem] bg-leaf text-cream p-7 sm:p-10 relative overflow-hidden">
+        <img src={IMG.rows} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
+        <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div><p className="text-xs font-bold tracking-[0.2em] text-harvest">SEEN AT THE SHOP</p>
+          <h2 className="font-display text-3xl sm:text-4xl mt-2">Cotton seed KDCHH 202 BG II · Bollgard II</h2>
+          <p className="mt-3 text-cream/85 leading-relaxed">Premium hybrid seeds for cotton, maize, chilli and more, with top-quality pesticides and fertilizers. Availability and price confirmed on WhatsApp — no prices listed here.</p></div>
+          <a href={WA('Hello Ravi Traders, I want to enquire about cotton seed KDCHH 202 BG II Bollgard II. Please share availability and price.')} target="_blank" rel="noreferrer" className="btn btn-wa"><span className="ic"><MessageCircle size={19} /></span> Ask availability <span className="arr"><ArrowRight size={15} /></span></a>
+        </div></div></R>
+      <CategoryCards />
       <div className="mt-16 grid lg:grid-cols-2 gap-8 items-start">
         <R><h2 className="font-display text-4xl text-leaf">Not sure what to ask for?</h2>
           <p className="mt-4 text-ink/75 leading-relaxed text-lg">Tell us the crop, its stage, and what you are seeing in the field. A clear photo on WhatsApp helps more than a long description.</p>
@@ -245,12 +255,12 @@ function About() {
     <section className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10 items-start">
       <R><img src="/logo.jpg" alt="Ravi Traders Farmers Adda board" className="rounded-[2rem] w-full shadow-2xl shadow-leaf/25 ring-1 ring-leaf/10" /></R>
       <R><h2 className="font-display text-4xl text-leaf">Better nutrition. Better yield. Better tomorrow.</h2>
-        <p className="mt-5 text-ink/75 leading-relaxed text-lg">That is the promise written on our board, and it is how the shop works: the right input for your crop and stage, confirmed honestly on price and stock.</p>
+        <p className="mt-5 text-ink/75 leading-relaxed text-lg">That is the promise written on our board, and it is how the shop works: premium hybrid seeds (cotton, maize, chilli and more), top-quality pesticides and fertilizers — your trusted partner for high-yielding crops, confirmed honestly on price and stock.</p>
         <p className="mt-3 text-ink/75 leading-relaxed">Founder: <strong>G Ravi Yadav</strong>. At the shop: <strong>G Raju Yadav</strong>.</p>
         <ul className="mt-7 space-y-3.5 text-ink/85">
           <li className="flex gap-3"><MapPin className="text-field shrink-0" /> {ADDRESS}</li>
           <li className="flex gap-3"><Clock className="text-field shrink-0" /> Monday to Saturday · 9 AM – 10 PM</li>
-          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a></li>
+          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <span><a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a> · <a href={`tel:+91${INSTA_PHONE}`} className="font-bold">{INSTA_PHONE}</a> <span className="text-ink/60">(listed on Instagram)</span></span></li>
           <li className="flex gap-3"><Instagram className="text-field shrink-0" /> <a href={INSTA} target="_blank" rel="noreferrer" className="font-bold">@ravi_tradersofficial</a></li>
         </ul>
         <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-leaf mt-8"><MessageCircle /> Message the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
@@ -268,7 +278,7 @@ function Contact() {
     <section className="max-w-7xl mx-auto px-4 py-14">
       <div className="grid lg:grid-cols-2 gap-8 items-start">
         <div className="space-y-4">
-          {[[Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
+          {[[Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Phone, 'Also listed on Instagram', INSTA_PHONE, `tel:+91${INSTA_PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
             <R key={l}><a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex items-center gap-5 bg-white rounded-3xl p-6 border border-leaf/10 hover:shadow-xl hover:-translate-y-0.5 transition">
               <span className="p-3.5 rounded-2xl bg-field/10 text-field shrink-0"><Icon size={24} /></span>
               <span className="min-w-0"><span className="text-xs font-bold tracking-widest text-gold">{l.toUpperCase()}</span>
@@ -301,7 +311,7 @@ export default function App() {
             <div><p className="font-display text-2xl leading-tight">Sri Doddaraya Traders</p>
             <p className="text-harvest text-xs font-bold tracking-[0.16em]">RAVI TRADERS · FARMERS ADDA</p></div>
           </div>
-          <p className="text-cream/80 mt-4 max-w-sm leading-relaxed">Better nutrition · Better yield · Better tomorrow. Fertilizer, crop nutrition and plant care at Osman Gunj, Raichur.</p>
+          <p className="text-cream/80 mt-4 max-w-sm leading-relaxed">Better nutrition · Better yield · Better tomorrow. Premium hybrid seeds, pesticides and fertilizers at Osman Gunj, Raichur — trusted partner for high-yielding crops.</p>
           <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-gold mt-5"><MessageCircle size={18} /> WhatsApp {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
         </div>
         <div className="text-sm space-y-2.5"><p className="font-bold text-harvest tracking-wide">VISIT</p>
@@ -309,6 +319,7 @@ export default function App() {
           <p>{nav.map(([h, l]) => <a key={h} href={h} className="block py-1 hover:text-harvest">{l}</a>)}</p></div>
         <div className="text-sm space-y-2.5"><p className="font-bold text-harvest tracking-wide">CONTACT</p>
           <p><a href={`tel:+91${PHONE}`} className="hover:text-harvest">{PHONE}</a></p>
+          <p><a href={`tel:+91${INSTA_PHONE}`} className="hover:text-harvest">{INSTA_PHONE}</a> <span className="text-cream/60">(Instagram)</span></p>
           <p><a href={`mailto:${EMAIL}`} className="hover:text-harvest break-all">{EMAIL}</a></p>
           <p><a href={INSTA} target="_blank" rel="noreferrer" className="hover:text-harvest">Instagram · @ravi_tradersofficial</a></p></div>
       </div>
