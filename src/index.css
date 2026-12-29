@@ -1,7 +1,16 @@
 @import "tailwindcss";
-@theme{--color-leaf:#14532d;--color-field:#1b7a43;--color-harvest:#f5c518;--color-cream:#fff8e7;--color-ink:#14261a;--font-display:"Fraunces",serif;--font-sans:"Manrope Variable",sans-serif}
-html{scroll-behavior:smooth}body{background:#fff8e7;color:#14261a;font-family:"Manrope Variable",sans-serif}
-.font-display{font-family:"Fraunces",serif}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rise{animation:rise .7s ease both}.rise2{animation:rise .7s .12s ease both}.rise3{animation:rise .7s .24s ease both}
-@media(prefers-reduced-motion:reduce){.rise,.rise2,.rise3{animation:none}}
+@theme{--color-leaf:#0b3d24;--color-field:#177245;--color-harvest:#f5c518;--color-gold:#d9a400;--color-cream:#fff8e7;--color-soil:#6b4a2b;--color-ink:#12241a;--font-display:"Marcellus",serif;--font-sans:"Manrope Variable",sans-serif}
+html{scroll-behavior:smooth}body{background:#fff8e7;color:#12241a;font-family:"Manrope Variable",sans-serif;overflow-x:hidden}
+.font-display{font-family:"Marcellus",serif}
+.gold-text{background:linear-gradient(100deg,#f5c518 10%,#ffe98a 45%,#d9a400 75%,#f5c518);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.rise2{animation:rise .8s .14s cubic-bezier(.2,.7,.2,1) both}.rise3{animation:rise .8s .28s cubic-bezier(.2,.7,.2,1) both}.rise4{animation:rise .8s .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.settle{animation:settle 2.2s ease both}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{animation:marquee 26s linear infinite}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card-img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.group:hover .card-img{transform:scale(1.07)}
+@media(prefers-reduced-motion:reduce){.rise,.rise2,.rise3,.rise4,.settle,.marquee{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
