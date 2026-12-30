@@ -67,7 +67,7 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
   return <button onClick={copy} className="copy-btn" aria-live="polite">{done ? <Check size={15} /> : <Copy size={15} />} {done ? 'Copied' : label}</button>
 }
 
-const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
+const MAPS = 'https://goo.gl/maps/jkTSHEVyMmFepMgAA?g_st=aw'
 
 function CropChips() {
   const crops = ['Cotton', 'Maize', 'Chilli', 'Another crop']
@@ -386,6 +386,18 @@ function Home() {
         </div>
       </div></R>
     </section>
+    <section className="max-w-7xl mx-auto px-4 pb-16 sm:pb-20">
+      <R><p className="text-xs font-bold tracking-[0.2em] text-gold">FESTIVAL EVENTS</p>
+      <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">Festival events</h2>
+      <p className="mt-3 text-ink/70 max-w-2xl text-lg">Sri Doddaraya Traders — pesticides &amp; fertilizers. Festival season enquiries, call or WhatsApp the shop.</p></R>
+      <R><figure className="mt-9 overflow-hidden rounded-[2rem] shadow-2xl shadow-leaf/20 ring-1 ring-leaf/10">
+        <img src="/img/festival-banner.webp" alt="Sri Doddaraya Traders festival banner — pesticides and fertilizers, Ravi Yadav and Raju Yadav" loading="lazy" className="w-full h-auto object-cover" />
+      </figure></R>
+      <R><div className="mt-6 flex flex-wrap gap-3">
+        <a href={`tel:+91${SECOND_PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Ravi Yadav · {SECOND_PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+        <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Raju Yadav · {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+      </div></R>
+    </section>
     <section className="max-w-7xl mx-auto px-4 py-14 sm:py-16">
       <R><div className="rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-7 items-center">
         <div><p className="text-xs font-bold tracking-[0.2em] text-gold">ON INSTAGRAM</p>
@@ -482,13 +494,11 @@ function About() {
       <R><p className="text-xs font-bold tracking-[0.2em] text-gold">THE PEOPLE</p>
       <h2 className="font-display text-4xl text-leaf mt-2">Who you will meet</h2></R>
       <div className="grid sm:grid-cols-2 gap-5 mt-9">
-        {[['G Ravi Yadav', 'Founder', 'Ravi', 'The name behind Ravi Traders — Farmers Adda, Osman Gunj, Raichur.'],
-          ['G Raju Yadav', 'At the shop', 'Raju', 'Your contact at the Osman Gunj shop for seeds, pesticides, fertilizers and crop enquiries.']].map(([n, r, ini, d]) =>
-          <R key={n}><article className="bg-white rounded-[2rem] p-7 border border-leaf/10 shadow-md shadow-leaf/5 h-full">
-            <span aria-hidden="true" className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-leaf text-harvest font-display text-xl ring-4 ring-harvest/40">{ini}</span>
+        {[['G Ravi Yadav', '/img/ravi-yadav.webp'],
+          ['G Raju Yadav', '/img/raju-yadav.webp']].map(([n, img]) =>
+          <R key={n}><article className="bg-white rounded-[2rem] p-7 border border-leaf/10 shadow-md shadow-leaf/5 h-full text-center">
+            <img src={img} alt={n} loading="lazy" className="mx-auto h-36 w-36 sm:h-44 sm:w-44 rounded-full object-cover ring-4 ring-harvest/40 shadow-lg" />
             <h3 className="font-display text-3xl text-leaf mt-5">{n}</h3>
-            <p className="text-xs font-bold tracking-[0.18em] text-gold mt-1">{r.toUpperCase()}</p>
-            <p className="mt-3 text-ink/75 leading-relaxed">{d}</p>
           </article></R>)}
       </div>
       <R><div className="mt-10 rounded-[2rem] bg-leaf text-cream p-7 sm:p-10 relative overflow-hidden">
@@ -525,7 +535,7 @@ function Contact() {
             <div className="relative"><span className="text-xs font-bold tracking-widest text-harvest">SHOP</span>
               <p className="mt-2.5 leading-relaxed text-lg">{ADDRESS}</p>
               <p className="mt-2 inline-flex items-center gap-2"><Clock size={16} className="text-harvest" /> Monday to Saturday · 9 AM – 10 PM</p>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer" className="btn btn-gold mt-5">Open in Google Maps <span className="arr"><ArrowRight size={15} /></span></a>
+              <a href={MAPS} target="_blank" rel="noreferrer" className="btn btn-gold mt-5">Open in Google Maps <span className="arr"><ArrowRight size={15} /></span></a>
             </div></div></R>
         </div>
         <R><EnquiryForm /></R>
