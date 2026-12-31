@@ -3,6 +3,7 @@ import { Phone, MessageCircle, MapPin, Clock, Mail, Instagram, Menu, X, Sprout, 
 
 const PHONE = '9347620039'
 const SECOND_PHONE = '8919500067'
+const THIRD_PHONE = '7993366369'
 const WA = (msg: string) => `https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`
 const EMAIL = 'grajuyadav114@gmail.com'
 const ADDRESS = '6975+PPR, Gunj Main Rd, Osman Gunj, Raichur, Karnataka 584102'
@@ -82,8 +83,8 @@ function AtGlance() {
   const rows: any[] = [
     [MapPin, 'Shop', 'Gunj Main Rd, Osman Gunj, Raichur 584102', MAPS],
     [Clock, 'Hours', 'Monday – Saturday · 9 AM – 10 PM', null],
-    [Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`],
-    [Phone, 'Second number', SECOND_PHONE, `tel:+91${SECOND_PHONE}`],
+    [Phone, 'Raju Yadav · Call / WhatsApp', PHONE, `tel:+91${PHONE}`],
+    [Phone, 'Ravi Yadav', `${SECOND_PHONE} · ${THIRD_PHONE}`, `tel:+91${SECOND_PHONE}`],
     [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA],
     [Mail, 'Email', EMAIL, `mailto:${EMAIL}`],
   ]
@@ -226,7 +227,7 @@ const faqs = [
   ['Do you have cotton seed KDCHH 202 BG II?', 'It has been seen at the shop (Bollgard II). Stock changes, so confirm availability and price on WhatsApp before visiting.'],
   ['What about brands and pack sizes?', 'Exact brands and pack sizes are confirmed by the shop on WhatsApp or in store — they are not listed here so nothing outdated is shown.'],
   ['Is the shop open on Sunday?', 'Listed hours are Monday to Saturday, 9 AM to 10 PM. Please call or message to confirm Sunday before travelling.'],
-  ['What is the second phone number?', `You can also reach the shop on ${SECOND_PHONE}. WhatsApp enquiries on this website go to ${PHONE}.`],
+  ['What are the other phone numbers?', `Ravi Yadav: ${SECOND_PHONE} and ${THIRD_PHONE}. Raju Yadav: ${PHONE}. WhatsApp enquiries on this website go to ${PHONE}.`],
   ['How do I reach the shop?', `${ADDRESS}. Use the Google Maps button on the Contact page, or search the plus code 6975+PPR Raichur.`],
 ]
 function Faq() {
@@ -241,6 +242,37 @@ function Marquee() {
   const row = [...items, ...items]
   return <div className="bg-harvest text-ink overflow-hidden py-3 border-y-4 border-leaf/90"><div className="marquee flex gap-10 whitespace-nowrap font-display text-lg w-max">
     {row.map((t, i) => <span key={i} className="inline-flex items-center gap-10">{t}<Wheat size={18} /></span>)}</div></div>
+}
+
+
+const bannerProducts: [string, string[]][] = [
+  ['Cotton seed', ['KDCHH 065 BG II (1031)', 'Panchamukhi', 'Radhika KDCHH 202 BG II', 'Rathna Gold BG II']],
+  ['Chilli seed', ['BCH-1041', 'Best Teja', 'Ivanka']],
+  ['Hybrid maize seed', ['Bheema', 'Runway']],
+]
+
+function ShopBanner() {
+  return <section className="max-w-7xl mx-auto px-4 pb-16 sm:pb-20">
+    <R><p className="text-xs font-bold tracking-[0.2em] text-gold">OUR SHOP BANNER</p>
+    <h2 className="font-display text-4xl sm:text-5xl text-leaf mt-2">Seeds, pesticides &amp; fertilizers</h2>
+    <p className="mt-3 text-ink/70 max-w-2xl text-lg">Ravi Traders — the seed packs shown on our shop banner. Tap a product to ask availability and price on WhatsApp; stock changes with the season.</p></R>
+    <R><figure className="mt-9 overflow-hidden rounded-[2rem] shadow-2xl shadow-leaf/20 ring-1 ring-leaf/10 bg-white">
+      <img src="/img/shop-banner.webp" srcSet="/img/shop-banner-1000.webp 1000w, /img/shop-banner.webp 2000w" sizes="(max-width: 768px) 92vw, 1200px" alt="Ravi Traders shop banner — seeds, pesticides and fertilizers, Ravi Yadav and Raju Yadav, with cotton, chilli and hybrid maize seed packs" loading="lazy" className="w-full h-auto object-cover" />
+    </figure></R>
+    <div className="grid md:grid-cols-3 gap-5 mt-8">
+      {bannerProducts.map(([group, items]) => <R key={group}><div className="bg-white rounded-[2rem] p-6 border border-leaf/10 shadow-md shadow-leaf/5 h-full">
+        <h3 className="font-display text-2xl text-leaf flex items-center gap-2.5"><Sprout className="text-field" size={24} /> {group}</h3>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {items.map(name => <a key={name} href={WA(`Hello Ravi Traders, I want to enquire about ${name} ${group.toLowerCase()}. Please share availability and price.`)} target="_blank" rel="noreferrer" className="crop-chip">{name} <ArrowRight size={14} /></a>)}
+        </div>
+      </div></R>)}
+    </div>
+    <R><div className="mt-6 flex flex-wrap gap-3">
+      <a href={`tel:+91${SECOND_PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Ravi Yadav · {SECOND_PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+      <a href={`tel:+91${THIRD_PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Ravi Yadav · {THIRD_PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+      <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Raju Yadav · {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+    </div></R>
+  </section>
 }
 
 function Home() {
@@ -395,9 +427,11 @@ function Home() {
       </figure></R>
       <R><div className="mt-6 flex flex-wrap gap-3">
         <a href={`tel:+91${SECOND_PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Ravi Yadav · {SECOND_PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
+        <a href={`tel:+91${THIRD_PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Ravi Yadav · {THIRD_PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
         <a href={`tel:+91${PHONE}`} className="btn btn-call"><span className="ic"><Phone size={18} /></span> Raju Yadav · {PHONE} <span className="arr"><ArrowRight size={15} /></span></a>
       </div></R>
     </section>
+    <ShopBanner />
     <section className="max-w-7xl mx-auto px-4 py-14 sm:py-16">
       <R><div className="rounded-[2rem] bg-white ring-1 ring-leaf/10 shadow-xl shadow-leaf/10 p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-7 items-center">
         <div><p className="text-xs font-bold tracking-[0.2em] text-gold">ON INSTAGRAM</p>
@@ -471,6 +505,7 @@ function Products() {
           <h2 className="font-display text-4xl text-leaf mt-2 mb-7">Before you buy</h2><Faq /></R>
       </div>
     </section>
+    <ShopBanner />
   </>
 }
 
@@ -485,7 +520,7 @@ function About() {
         <ul className="mt-7 space-y-3.5 text-ink/85">
           <li className="flex gap-3"><MapPin className="text-field shrink-0" /> {ADDRESS}</li>
           <li className="flex gap-3"><Clock className="text-field shrink-0" /> Monday to Saturday · 9 AM – 10 PM</li>
-          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <span><a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a> · <a href={`tel:+91${SECOND_PHONE}`} className="font-bold">{SECOND_PHONE}</a></span></li>
+          <li className="flex gap-3"><Phone className="text-field shrink-0" /> <span>Raju Yadav <a href={`tel:+91${PHONE}`} className="font-bold">{PHONE}</a> · Ravi Yadav <a href={`tel:+91${SECOND_PHONE}`} className="font-bold">{SECOND_PHONE}</a> · <a href={`tel:+91${THIRD_PHONE}`} className="font-bold">{THIRD_PHONE}</a></span></li>
           <li className="flex gap-3"><Instagram className="text-field shrink-0" /> <a href={INSTA} target="_blank" rel="noreferrer" className="font-bold">@ravi_tradersofficial</a></li>
         </ul>
         <a href={WA('Hello Ravi Traders, I have a farm enquiry.')} target="_blank" rel="noreferrer" className="btn btn-leaf mt-8"><MessageCircle /> Message the shop <span className="arr"><ArrowRight size={15} /></span></a></R>
@@ -525,7 +560,7 @@ function Contact() {
     <section className="max-w-7xl mx-auto px-4 py-14">
       <div className="grid lg:grid-cols-2 gap-8 items-start">
         <div className="space-y-4">
-          {[[Phone, 'Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Phone, 'Second number', SECOND_PHONE, `tel:+91${SECOND_PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
+          {[[Phone, 'Raju Yadav · Call / WhatsApp', PHONE, `tel:+91${PHONE}`], [Phone, 'Ravi Yadav', SECOND_PHONE, `tel:+91${SECOND_PHONE}`], [Phone, 'Ravi Yadav · Second number', THIRD_PHONE, `tel:+91${THIRD_PHONE}`], [Mail, 'Email', EMAIL, `mailto:${EMAIL}`], [Instagram, 'Instagram', '@ravi_tradersofficial', INSTA]].map(([Icon, l, v, h]: any) =>
             <R key={l}><a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex items-center gap-5 bg-white rounded-3xl p-6 border border-leaf/10 hover:shadow-xl hover:-translate-y-0.5 transition">
               <span className="p-3.5 rounded-2xl bg-field/10 text-field shrink-0"><Icon size={24} /></span>
               <span className="min-w-0"><span className="text-xs font-bold tracking-widest text-gold">{l.toUpperCase()}</span>
@@ -597,8 +632,9 @@ export default function App() {
           <p className="text-cream/85 leading-relaxed">{ADDRESS}</p><p className="text-cream/85">Mon–Sat · 9 AM – 10 PM</p>
           <p>{nav.map(([h, l]) => <a key={h} href={h} className="block py-1 hover:text-harvest">{l}</a>)}</p></div>
         <div className="text-sm space-y-2.5"><p className="font-bold text-harvest tracking-wide">CONTACT</p>
-          <p><a href={`tel:+91${PHONE}`} className="hover:text-harvest">{PHONE}</a></p>
-          <p><a href={`tel:+91${SECOND_PHONE}`} className="hover:text-harvest">{SECOND_PHONE}</a></p>
+          <p>Raju Yadav · <a href={`tel:+91${PHONE}`} className="hover:text-harvest">{PHONE}</a></p>
+          <p>Ravi Yadav · <a href={`tel:+91${SECOND_PHONE}`} className="hover:text-harvest">{SECOND_PHONE}</a></p>
+          <p>Ravi Yadav · <a href={`tel:+91${THIRD_PHONE}`} className="hover:text-harvest">{THIRD_PHONE}</a></p>
           <p><a href={`mailto:${EMAIL}`} className="hover:text-harvest break-all">{EMAIL}</a></p>
           <p><a href={INSTA} target="_blank" rel="noreferrer" className="hover:text-harvest">Instagram · @ravi_tradersofficial</a></p></div>
       </div>
